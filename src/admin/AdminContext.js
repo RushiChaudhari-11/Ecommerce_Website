@@ -347,26 +347,53 @@ export const AdminProvider = ({ children }) => {
       return updated;
     });
 
-    // Record inventory log
-    const logItem = {
-      id: `log-${Date.now()}`,
-      date: new Date().toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' }),
-      productName: newProduct.name,
-      sku: newProduct.sku,
-      change: `+${stock}`,
-      previousStock: 0,
-      newStock: stock,
-      reason: 'New Product Added',
-      user: adminAuth ? adminAuth.name : 'Admin',
-    };
-    setInventoryLogs((prev) => [logItem, ...prev]);
+    // Record inventory logs for initial stock
+    const variantLogs = [];
+    if (Array.isArray(newProduct.variants) && newProduct.variants.length > 0) {
+      newProduct.variants.forEach((v) => {
+        const vName = typeof v === 'object' ? v.name : v;
+        const vQty = typeof v === 'object' && v.quantity !== undefined ? Number(v.quantity) : stock;
+        variantLogs.push({
+          id: `log-${Date.now()}-${nextId}-${String(vName || 'var').replace(/[^a-zA-Z0-9]/g, '_')}-${Math.random().toString(36).substr(2, 4)}`,
+          productId: String(nextId),
+          productName: newProduct.name,
+          sku: newProduct.sku,
+          change: `+${vQty}`,
+          previousStock: 0,
+          newStock: vQty,
+          variant: vName,
+          date: new Date().toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' }),
+          timestamp: Date.now(),
+          reason: 'Initial Product Variant Stock',
+          user: adminAuth ? adminAuth.name : 'Admin',
+        });
+      });
+    } else {
+      variantLogs.push({
+        id: `log-${Date.now()}-${nextId}`,
+        productId: String(nextId),
+        productName: newProduct.name,
+        sku: newProduct.sku,
+        change: `+${stock}`,
+        previousStock: 0,
+        newStock: stock,
+        variant: 'Standard',
+        date: new Date().toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' }),
+        timestamp: Date.now(),
+        reason: 'New Product Added',
+        user: adminAuth ? adminAuth.name : 'Admin',
+      });
+    }
+    setInventoryLogs((prev) => [...variantLogs, ...prev]);
 
     // Persist to Cloud Firestore
     try {
       await saveProductToFirestore(newProduct);
-      try {
-        await saveInventoryLogToFirestore(logItem);
-      } catch (logErr) {}
+      for (const vl of variantLogs) {
+        try {
+          await saveInventoryLogToFirestore(vl);
+        } catch (logErr) {}
+      }
     } catch (err) {
       console.error('Firestore product write error:', err);
       showToast('Error saving to Firebase: ' + (err.message || err), 'error');
@@ -379,10 +406,79 @@ export const AdminProvider = ({ children }) => {
 
   const updateProduct = useCallback(async (id, updatedFields) => {
     let updatedProductData = null;
+    const existingProduct = products.find((p) => String(p.id) === String(id));
+    const newLogs = [];
+
+    // Track stock and variant quantity changes
+    if (existingProduct) {
+      const pName = updatedFields.name || existingProduct.name;
+      const pSku = updatedFields.sku || existingProduct.sku || `VOY-JW-${id}`;
+      const nowStr = new Date().toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' });
+
+      // 1. If product has variants
+      if (Array.isArray(updatedFields.variants) && updatedFields.variants.length > 0) {
+        const oldVariants = Array.isArray(existingProduct.variants) ? existingProduct.variants : [];
+
+        updatedFields.variants.forEach((newV) => {
+          const vName = typeof newV === 'object' ? newV.name : newV;
+          const newQty = typeof newV === 'object' && newV.quantity !== undefined ? Number(newV.quantity) : 0;
+
+          // Find old variant by name
+          const oldV = oldVariants.find((ov) => {
+            const ovName = typeof ov === 'object' ? ov.name : ov;
+            return ovName && vName && ovName.trim().toLowerCase() === vName.trim().toLowerCase();
+          });
+
+          const oldQty = oldV
+            ? (typeof oldV === 'object' && oldV.quantity !== undefined ? Number(oldV.quantity) : (Number(existingProduct.stock) || 0))
+            : 0;
+
+          if (!oldV || oldQty !== newQty) {
+            const diff = newQty - oldQty;
+            newLogs.push({
+              id: `log-${Date.now()}-${id}-${String(vName || 'var').replace(/[^a-zA-Z0-9]/g, '_')}-${Math.random().toString(36).substr(2, 4)}`,
+              productId: String(id),
+              productName: pName,
+              sku: pSku,
+              change: diff > 0 ? `+${diff}` : `${diff}`,
+              previousStock: oldQty,
+              newStock: newQty,
+              variant: vName,
+              date: nowStr,
+              timestamp: Date.now(),
+              reason: !oldV ? 'New Variant Added via Product Edit' : 'Product Variant Quantity Update',
+              user: adminAuth ? adminAuth.name : 'Admin',
+            });
+          }
+        });
+      } else {
+        // 2. Product has NO variants (Standard single item)
+        const oldStock = Number(existingProduct.stock) || 0;
+        const newStock = updatedFields.stock !== undefined ? Number(updatedFields.stock) : oldStock;
+
+        if (oldStock !== newStock) {
+          const diff = newStock - oldStock;
+          newLogs.push({
+            id: `log-${Date.now()}-${id}-std-${Math.random().toString(36).substr(2, 4)}`,
+            productId: String(id),
+            productName: pName,
+            sku: pSku,
+            change: diff > 0 ? `+${diff}` : `${diff}`,
+            previousStock: oldStock,
+            newStock: newStock,
+            variant: 'Standard',
+            date: nowStr,
+            timestamp: Date.now(),
+            reason: 'Product Stock Update',
+            user: adminAuth ? adminAuth.name : 'Admin',
+          });
+        }
+      }
+    }
 
     setProducts((prev) =>
       prev.map((p) => {
-        if (p.id === id) {
+        if (String(p.id) === String(id)) {
           const price = updatedFields.price !== undefined ? Number(updatedFields.price) : p.price;
           const originalPrice = updatedFields.originalPrice !== undefined ? Number(updatedFields.originalPrice) : p.originalPrice;
           const discount = originalPrice > price ? `${Math.round(((originalPrice - price) / originalPrice) * 100)}%` : '0%';
@@ -402,16 +498,27 @@ export const AdminProvider = ({ children }) => {
       })
     );
 
+    if (newLogs.length > 0) {
+      setInventoryLogs((prev) => [...newLogs, ...prev]);
+    }
+
     if (updatedProductData) {
       try {
         await saveProductToFirestore(updatedProductData);
+        for (const log of newLogs) {
+          try {
+            await saveInventoryLogToFirestore(log);
+          } catch (logErr) {
+            console.warn('Inventory log save notice:', logErr);
+          }
+        }
       } catch (err) {
         console.warn('Firestore product update notice:', err);
       }
     }
 
     showToast('Product updated successfully in Firestore!');
-  }, [showToast]);
+  }, [products, adminAuth, showToast]);
 
   const deleteProduct = useCallback(async (id) => {
     setProducts((prev) => prev.filter((p) => p.id !== id));

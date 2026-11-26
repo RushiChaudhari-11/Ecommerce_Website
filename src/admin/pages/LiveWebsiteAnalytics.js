@@ -3,7 +3,7 @@ import { useAdmin } from '../AdminContext';
 import './LiveWebsiteAnalytics.css';
 
 export const LiveWebsiteAnalytics = () => {
-  const { analyticsEvents = [], customers = [], products = [] } = useAdmin();
+  const { analyticsEvents = [], customers = [] } = useAdmin();
 
   // Active Tab
   const [activeTab, setActiveTab] = useState('overview'); // 'overview' | 'accounts' | 'cart' | 'categories' | 'stream'
@@ -61,7 +61,6 @@ export const LiveWebsiteAnalytics = () => {
     return analyticsEvents.filter((evt) => {
       if (!startDate && !endDate) return true;
 
-      // Extract date string YYYY-MM-DD
       let eventDate = evt.date;
       if (!eventDate && evt.timestamp) {
         try {
@@ -92,7 +91,6 @@ export const LiveWebsiteAnalytics = () => {
   // Filtered Customers based on date range & search
   const filteredCustomers = useMemo(() => {
     return customers.filter((cust) => {
-      // Date filter on customer createdAt
       if (startDate || endDate) {
         let custDate = '';
         if (cust.createdAt) {
@@ -112,7 +110,6 @@ export const LiveWebsiteAnalytics = () => {
         }
       }
 
-      // Search filter
       if (searchAccountQuery) {
         const q = searchAccountQuery.toLowerCase();
         const name = (cust.name || cust.fullName || '').toLowerCase();
@@ -136,7 +133,7 @@ export const LiveWebsiteAnalytics = () => {
   const categoryStats = useMemo(() => {
     const counts = {};
     categoryEvents.forEach((evt) => {
-      const cat = evt.details?.categoryName || 'General Browse';
+      const cat = evt.details?.categoryName || 'General Storefront';
       counts[cat] = (counts[cat] || 0) + 1;
     });
     const total = categoryEvents.length || 1;
@@ -168,19 +165,19 @@ export const LiveWebsiteAnalytics = () => {
   };
 
   return (
-    <div className="live-analytics-container">
-      {/* Page Header */}
-      <div className="analytics-header">
+    <div className="live-analytics-container premium-suite">
+      {/* Top Luxury Header */}
+      <div className="analytics-header premium-header-card">
         <div className="analytics-header__info">
           <div className="analytics-title-row">
-            <h2>Live Website Analytics</h2>
-            <div className="live-badge-indicator">
+            <h2>Live Website Intelligence</h2>
+            <div className="live-badge-indicator pulse-glow">
               <span className="live-dot" />
-              <span>LIVE CLOUD REAL-TIME</span>
+              <span>REAL-TIME LIVE STREAM</span>
             </div>
           </div>
           <p className="analytics-subtitle">
-            Real-time tracking of customer accounts, login activity, product add-to-carts, and category journeys.
+            Executive monitoring of live shoppers, account registrations, bag additions, and category traffic.
           </p>
         </div>
 
@@ -221,7 +218,7 @@ export const LiveWebsiteAnalytics = () => {
 
           <div className="date-inputs-row">
             <div className="date-field">
-              <label>From Date:</label>
+              <label>From:</label>
               <input
                 type="date"
                 value={startDate}
@@ -230,7 +227,7 @@ export const LiveWebsiteAnalytics = () => {
               />
             </div>
             <div className="date-field">
-              <label>To Date:</label>
+              <label>To:</label>
               <input
                 type="date"
                 value={endDate}
@@ -244,14 +241,14 @@ export const LiveWebsiteAnalytics = () => {
                 onClick={() => handleSelectPreset('all')}
                 title="Clear date filter"
               >
-                Clear
+                ✕ Reset
               </button>
             )}
           </div>
         </div>
       </div>
 
-      {/* KPI Highlights Cards */}
+      {/* 4 Premium Metric Highlight Cards */}
       <div className="analytics-kpi-grid">
         <div
           className={`kpi-card ${activeTab === 'accounts' ? 'kpi-card--active' : ''}`}
@@ -259,12 +256,12 @@ export const LiveWebsiteAnalytics = () => {
         >
           <div className="kpi-icon kpi-icon--users">👥</div>
           <div className="kpi-body">
-            <span className="kpi-label">Accounts & Sign-Ins</span>
+            <span className="kpi-label">Customer Accounts</span>
             <div className="kpi-number">
               {filteredCustomers.length}{' '}
-              <span className="kpi-subtext">({authEvents.length} live actions)</span>
+              <span className="kpi-subtext">registered</span>
             </div>
-            <span className="kpi-hint">Total registered accounts with complete details</span>
+            <span className="kpi-hint">{authEvents.length} login/sign-up actions</span>
           </div>
         </div>
 
@@ -274,12 +271,12 @@ export const LiveWebsiteAnalytics = () => {
         >
           <div className="kpi-icon kpi-icon--cart">🛒</div>
           <div className="kpi-body">
-            <span className="kpi-label">Products Added to Cart</span>
+            <span className="kpi-label">Added To Bag</span>
             <div className="kpi-number">
               {cartEvents.length}{' '}
               <span className="kpi-subtext">items</span>
             </div>
-            <span className="kpi-hint">₹{totalCartValue.toLocaleString('en-IN')} total potential cart value</span>
+            <span className="kpi-hint">₹{totalCartValue.toLocaleString('en-IN')} potential bag value</span>
           </div>
         </div>
 
@@ -289,13 +286,13 @@ export const LiveWebsiteAnalytics = () => {
         >
           <div className="kpi-icon kpi-icon--category">🗂️</div>
           <div className="kpi-body">
-            <span className="kpi-label">Category Journeys</span>
+            <span className="kpi-label">Category Visits</span>
             <div className="kpi-number">
               {categoryEvents.length}{' '}
-              <span className="kpi-subtext">visits</span>
+              <span className="kpi-subtext">views</span>
             </div>
             <span className="kpi-hint">
-              Top: {categoryStats[0]?.name || 'All Collections'} ({categoryStats[0]?.count || 0})
+              Top: {categoryStats[0]?.name || 'Store'} ({categoryStats[0]?.count || 0})
             </span>
           </div>
         </div>
@@ -306,76 +303,92 @@ export const LiveWebsiteAnalytics = () => {
         >
           <div className="kpi-icon kpi-icon--pulse">⚡</div>
           <div className="kpi-body">
-            <span className="kpi-label">Live Activity Stream</span>
+            <span className="kpi-label">Live Activity Feed</span>
             <div className="kpi-number">
               {filteredEvents.length}{' '}
               <span className="kpi-subtext">events</span>
             </div>
-            <span className="kpi-hint">Real-time chronologic Firestore feed</span>
+            <span className="kpi-hint">Continuous Cloud Firestore stream</span>
           </div>
         </div>
       </div>
 
-      {/* Tabs Navigation */}
-      <div className="analytics-tabs-bar">
+      {/* Floating Segmented Capsule Navigation Tabs */}
+      <div className="premium-tabs-capsule-bar">
         <button
-          className={`analytics-tab-btn ${activeTab === 'overview' ? 'analytics-tab-btn--active' : ''}`}
+          className={`capsule-tab-btn ${activeTab === 'overview' ? 'capsule-tab-btn--active' : ''}`}
           onClick={() => setActiveTab('overview')}
         >
-          📊 Comprehensive Overview
+          <span className="tab-icon">📊</span>
+          <span>Comprehensive Overview</span>
         </button>
         <button
-          className={`analytics-tab-btn ${activeTab === 'accounts' ? 'analytics-tab-btn--active' : ''}`}
+          className={`capsule-tab-btn ${activeTab === 'accounts' ? 'capsule-tab-btn--active' : ''}`}
           onClick={() => setActiveTab('accounts')}
         >
-          👥 Accounts & Sign-In Activity ({filteredCustomers.length})
+          <span className="tab-icon">👥</span>
+          <span>Accounts & Sign-Ins</span>
+          <span className="tab-badge-pill">{filteredCustomers.length}</span>
         </button>
         <button
-          className={`analytics-tab-btn ${activeTab === 'cart' ? 'analytics-tab-btn--active' : ''}`}
+          className={`capsule-tab-btn ${activeTab === 'cart' ? 'capsule-tab-btn--active' : ''}`}
           onClick={() => setActiveTab('cart')}
         >
-          🛒 Add To Cart Tracker ({cartEvents.length})
+          <span className="tab-icon">🛒</span>
+          <span>Add To Cart Tracker</span>
+          <span className="tab-badge-pill">{cartEvents.length}</span>
         </button>
         <button
-          className={`analytics-tab-btn ${activeTab === 'categories' ? 'analytics-tab-btn--active' : ''}`}
+          className={`capsule-tab-btn ${activeTab === 'categories' ? 'capsule-tab-btn--active' : ''}`}
           onClick={() => setActiveTab('categories')}
         >
-          🗂️ Category Navigation Tracker ({categoryEvents.length})
+          <span className="tab-icon">🗂️</span>
+          <span>Category Traffic</span>
+          <span className="tab-badge-pill">{categoryEvents.length}</span>
         </button>
         <button
-          className={`analytics-tab-btn ${activeTab === 'stream' ? 'analytics-tab-btn--active' : ''}`}
+          className={`capsule-tab-btn ${activeTab === 'stream' ? 'capsule-tab-btn--active' : ''}`}
           onClick={() => setActiveTab('stream')}
         >
-          ⚡ Live Real-Time Feed ({filteredEvents.length})
+          <span className="tab-icon">⚡</span>
+          <span>Live Stream</span>
+          <span className="tab-badge-pill tab-badge-pill--live">{filteredEvents.length}</span>
         </button>
       </div>
 
       {/* TAB CONTENT 1: OVERVIEW */}
       {activeTab === 'overview' && (
-        <div className="analytics-section-grid">
-          {/* Quick Summary Split */}
-          <div className="analytics-card">
+        <div className="analytics-section-vertical-stack">
+          {/* 1. Full Horizontal: Recent Products Added to Cart Card */}
+          <div className="analytics-card premium-card full-width-card">
             <div className="analytics-card__header">
-              <h3>🛒 Recent Products Added to Cart</h3>
-              <button className="link-btn" onClick={() => setActiveTab('cart')}>
+              <div className="card-header-title-box">
+                <span className="card-header-icon">🛒</span>
+                <div>
+                  <h3>Recent Products Added to Bag</h3>
+                  <p className="card-desc">Live real-time feed of products added to shopper bags</p>
+                </div>
+              </div>
+              <button className="link-action-pill" onClick={() => setActiveTab('cart')}>
                 View All ({cartEvents.length}) →
               </button>
             </div>
+
             <div className="table-responsive">
-              <table className="analytics-table">
+              <table className="analytics-table premium-table">
                 <thead>
                   <tr>
                     <th>Customer Info</th>
                     <th>Product</th>
                     <th>Variant</th>
-                    <th>Price</th>
-                    <th>Qty</th>
-                    <th>Total</th>
-                    <th>Time</th>
+                    <th>Unit Price</th>
+                    <th>Quantity</th>
+                    <th>Total Amount</th>
+                    <th>Date & Time</th>
                   </tr>
                 </thead>
                 <tbody>
-                  {cartEvents.slice(0, 5).map((evt) => (
+                  {cartEvents.slice(0, 8).map((evt) => (
                     <tr key={evt.id}>
                       <td>
                         <div className="user-profile-cell">
@@ -383,9 +396,13 @@ export const LiveWebsiteAnalytics = () => {
                             {(evt.userName || 'G')[0].toUpperCase()}
                           </span>
                           <div>
-                            <strong>{evt.userName || 'Guest Visitor'}</strong>
+                            <strong className="user-name-bold">{evt.userName || 'Guest Visitor'}</strong>
                             <span className="user-email-text">{evt.userEmail || 'guest@store.visitor'}</span>
-                            {evt.isRegistered && <span className="registered-pill">Registered Customer</span>}
+                            {evt.isRegistered ? (
+                              <span className="registered-pill">Verified Account</span>
+                            ) : (
+                              <span className="guest-pill">Guest Visitor</span>
+                            )}
                           </div>
                         </div>
                       </td>
@@ -396,24 +413,33 @@ export const LiveWebsiteAnalytics = () => {
                           ) : (
                             <div className="prod-thumb-placeholder">💎</div>
                           )}
-                          <span className="prod-name-text">{evt.details?.productName || 'Jewellery Piece'}</span>
+                          <div className="prod-name-box">
+                            <span className="prod-name-text">{evt.details?.productName || 'Jewellery Piece'}</span>
+                            <span className="prod-category-tag">{evt.details?.category || 'Fine Jewellery'}</span>
+                          </div>
                         </div>
                       </td>
                       <td>
-                        <span className="variant-tag">{evt.details?.variant || 'Standard'}</span>
+                        <span className="variant-tag-luxury">✨ {evt.details?.variant || 'Standard'}</span>
                       </td>
-                      <td>₹{Number(evt.details?.price || 0).toLocaleString('en-IN')}</td>
-                      <td><strong>{evt.details?.quantity || 1}</strong></td>
-                      <td className="total-cell">
+                      <td>
+                        <strong className="price-plain">₹{Number(evt.details?.price || 0).toLocaleString('en-IN')}</strong>
+                      </td>
+                      <td>
+                        <span className="qty-badge-round">{evt.details?.quantity || 1} units</span>
+                      </td>
+                      <td className="total-cell-green">
                         ₹{(Number(evt.details?.total) || (Number(evt.details?.price || 0) * Number(evt.details?.quantity || 1))).toLocaleString('en-IN')}
                       </td>
-                      <td className="time-cell">{formatDateTime(evt.timestamp, evt.date)}</td>
+                      <td className="time-cell">
+                        <span className="time-badge">{formatDateTime(evt.timestamp, evt.date)}</span>
+                      </td>
                     </tr>
                   ))}
                   {cartEvents.length === 0 && (
                     <tr>
                       <td colSpan="7" className="empty-table-state">
-                        🛒 No cart events recorded in this date range.
+                        🛒 No cart addition events recorded in this date range.
                       </td>
                     </tr>
                   )}
@@ -422,35 +448,68 @@ export const LiveWebsiteAnalytics = () => {
             </div>
           </div>
 
-          {/* Category Visits Overview */}
-          <div className="analytics-card">
+          {/* 2. Full Horizontal Below: Category Traffic Ranking Card */}
+          <div className="analytics-card premium-card full-width-card">
             <div className="analytics-card__header">
-              <h3>🗂️ Category Traffic Ranking</h3>
-              <button className="link-btn" onClick={() => setActiveTab('categories')}>
+              <div className="card-header-title-box">
+                <span className="card-header-icon">🗂️</span>
+                <div>
+                  <h3>Category Traffic Ranking</h3>
+                  <p className="card-desc">Most visited jewellery collections by live store visitors</p>
+                </div>
+              </div>
+              <button className="link-action-pill" onClick={() => setActiveTab('categories')}>
                 Full Log ({categoryEvents.length}) →
               </button>
             </div>
-            <div className="category-rank-list">
+
+            {/* Category Traffic Quick KPI Chips */}
+            <div className="category-kpi-summary-row">
+              <div className="cat-kpi-pill">
+                <span className="cat-kpi-lbl">Total Category Visits:</span>
+                <strong className="cat-kpi-val">{categoryEvents.length} views</strong>
+              </div>
+              <div className="cat-kpi-pill">
+                <span className="cat-kpi-lbl">Top Collection:</span>
+                <strong className="cat-kpi-val" style={{ color: '#b45309' }}>
+                  {categoryStats.length > 0 ? categoryStats[0].name : '—'}
+                </strong>
+              </div>
+              <div className="cat-kpi-pill">
+                <span className="cat-kpi-lbl">Active Collections Browsed:</span>
+                <strong className="cat-kpi-val" style={{ color: '#047857' }}>
+                  {categoryStats.length} collections
+                </strong>
+              </div>
+            </div>
+
+            {/* Multi-Column Modern Grid for Category Ranks */}
+            <div className="category-rank-grid-modern">
               {categoryStats.map((item, idx) => (
-                <div key={item.name} className="category-rank-row">
-                  <div className="rank-badge">#{idx + 1}</div>
-                  <div className="rank-name-progress">
-                    <div className="rank-header-line">
-                      <strong>{item.name}</strong>
-                      <span>{item.count} visits ({item.percentage}%)</span>
+                <div key={item.name} className="category-rank-card-modern">
+                  <div className="rank-card-top">
+                    <div className={`rank-medal-badge rank-medal--${idx === 0 ? 'gold' : idx === 1 ? 'silver' : idx === 2 ? 'bronze' : 'default'}`}>
+                      {idx === 0 ? '🥇 #1' : idx === 1 ? '🥈 #2' : idx === 2 ? '🥉 #3' : `#${idx + 1}`}
                     </div>
-                    <div className="rank-progress-track">
-                      <div
-                        className="rank-progress-fill"
-                        style={{ width: `${Math.min(100, item.percentage)}%` }}
-                      />
-                    </div>
+                    <span className="rank-badge-percent">{item.percentage}% traffic</span>
+                  </div>
+
+                  <div className="rank-card-body">
+                    <h4 className="rank-category-name">{item.name}</h4>
+                    <span className="rank-visits-count">{item.count} visitor visits</span>
+                  </div>
+
+                  <div className="rank-progress-track">
+                    <div
+                      className="rank-progress-fill"
+                      style={{ width: `${Math.max(8, Math.min(100, item.percentage))}%` }}
+                    />
                   </div>
                 </div>
               ))}
               {categoryStats.length === 0 && (
-                <div className="empty-table-state">
-                  🗂️ No category visits recorded yet.
+                <div className="empty-table-state" style={{ gridColumn: '1 / -1' }}>
+                  🗂️ No category visits recorded yet in this date range.
                 </div>
               )}
             </div>
@@ -460,7 +519,7 @@ export const LiveWebsiteAnalytics = () => {
 
       {/* TAB CONTENT 2: ACCOUNTS & SIGN-IN ACTIVITY */}
       {activeTab === 'accounts' && (
-        <div className="analytics-card">
+        <div className="analytics-card premium-card">
           <div className="analytics-card__header">
             <div>
               <h3>👥 Registered Customer Accounts & Sign-In Activity</h3>
@@ -478,7 +537,7 @@ export const LiveWebsiteAnalytics = () => {
           </div>
 
           <div className="table-responsive">
-            <table className="analytics-table">
+            <table className="analytics-table premium-table">
               <thead>
                 <tr>
                   <th>Customer Profile</th>
@@ -488,7 +547,7 @@ export const LiveWebsiteAnalytics = () => {
                   <th>Total Orders</th>
                   <th>Total Spent</th>
                   <th>Privilege Tier</th>
-                  <th>Account Status</th>
+                  <th>Status</th>
                 </tr>
               </thead>
               <tbody>
@@ -522,8 +581,8 @@ export const LiveWebsiteAnalytics = () => {
                             {(cust.name || cust.fullName || cust.email || 'U')[0].toUpperCase()}
                           </span>
                           <div>
-                            <strong>{cust.name || cust.fullName || 'Valued Customer'}</strong>
-                            <span className="user-id-text">ID: {String(cust.uid || cust.id).substring(0, 8)}...</span>
+                            <strong className="user-name-bold">{cust.name || cust.fullName || 'Valued Customer'}</strong>
+                            <span className="user-id-text">UID: {String(cust.uid || cust.id).substring(0, 8)}...</span>
                           </div>
                         </div>
                       </td>
@@ -539,7 +598,7 @@ export const LiveWebsiteAnalytics = () => {
                       <td>
                         <strong>{cust.totalOrders || 0} orders</strong>
                       </td>
-                      <td className="total-cell">
+                      <td className="total-cell-green">
                         ₹{(Number(cust.totalSpent) || 0).toLocaleString('en-IN')}
                       </td>
                       <td>
@@ -569,7 +628,7 @@ export const LiveWebsiteAnalytics = () => {
 
       {/* TAB CONTENT 3: ADD TO CART TRACKER */}
       {activeTab === 'cart' && (
-        <div className="analytics-card">
+        <div className="analytics-card premium-card">
           <div className="analytics-card__header">
             <div>
               <h3>🛒 Real-Time Add To Cart Activity Log</h3>
@@ -587,7 +646,7 @@ export const LiveWebsiteAnalytics = () => {
           </div>
 
           <div className="table-responsive">
-            <table className="analytics-table">
+            <table className="analytics-table premium-table">
               <thead>
                 <tr>
                   <th>Customer / Visitor</th>
@@ -622,7 +681,7 @@ export const LiveWebsiteAnalytics = () => {
                               {(evt.userName || 'G')[0].toUpperCase()}
                             </span>
                             <div>
-                              <strong>{evt.userName || 'Guest Visitor'}</strong>
+                              <strong className="user-name-bold">{evt.userName || 'Guest Visitor'}</strong>
                               <span className="user-email-text">{evt.userEmail || 'guest@store.visitor'}</span>
                               {evt.userPhone && <span className="user-phone-text">📞 {evt.userPhone}</span>}
                               {evt.isRegistered ? (
@@ -647,13 +706,13 @@ export const LiveWebsiteAnalytics = () => {
                           </div>
                         </td>
                         <td>
-                          <span className="variant-tag">{evt.details?.variant || 'Standard / Default'}</span>
+                          <span className="variant-tag-luxury">{evt.details?.variant || 'Standard'}</span>
                         </td>
                         <td>₹{price.toLocaleString('en-IN')}</td>
                         <td>
-                          <span className="qty-badge">{qty}</span>
+                          <span className="qty-badge-round">{qty}</span>
                         </td>
-                        <td className="total-cell">₹{total.toLocaleString('en-IN')}</td>
+                        <td className="total-cell-green">₹{total.toLocaleString('en-IN')}</td>
                         <td className="time-cell">{formatDateTime(evt.timestamp, evt.date)}</td>
                       </tr>
                     );
@@ -674,7 +733,7 @@ export const LiveWebsiteAnalytics = () => {
 
       {/* TAB CONTENT 4: CATEGORY NAVIGATION TRACKER */}
       {activeTab === 'categories' && (
-        <div className="analytics-card">
+        <div className="analytics-card premium-card">
           <div className="analytics-card__header">
             <div>
               <h3>🗂️ Category Visitor Journeys & Popularity</h3>
@@ -694,7 +753,7 @@ export const LiveWebsiteAnalytics = () => {
           {/* Popularity Visual Grid */}
           <div className="category-insights-grid">
             {categoryStats.map((item, idx) => (
-              <div key={item.name} className="cat-stat-box">
+              <div key={item.name} className="cat-stat-box premium-stat-box">
                 <div className="cat-stat-header">
                   <span className="cat-stat-rank">#{idx + 1}</span>
                   <span className="cat-stat-count">{item.count} visits</span>
@@ -706,19 +765,19 @@ export const LiveWebsiteAnalytics = () => {
                     style={{ width: `${Math.min(100, item.percentage)}%` }}
                   />
                 </div>
-                <span className="cat-stat-percent">{item.percentage}% of all category traffic</span>
+                <span className="cat-stat-percent">{item.percentage}% of category views</span>
               </div>
             ))}
           </div>
 
           {/* Detailed Visits Log */}
           <div className="table-responsive" style={{ marginTop: '20px' }}>
-            <table className="analytics-table">
+            <table className="analytics-table premium-table">
               <thead>
                 <tr>
                   <th>Category Visited</th>
                   <th>Visitor Profile</th>
-                  <th>Visitor Type</th>
+                  <th>Visitor Status</th>
                   <th>Visit Date & Time</th>
                 </tr>
               </thead>
@@ -737,7 +796,7 @@ export const LiveWebsiteAnalytics = () => {
                       <td>
                         <div className="category-cell-pill">
                           <span className="cat-icon">🗂️</span>
-                          <strong>{evt.details?.categoryName || 'General Browse'}</strong>
+                          <strong>{evt.details?.categoryName || 'General Storefront'}</strong>
                         </div>
                       </td>
                       <td>
@@ -746,14 +805,14 @@ export const LiveWebsiteAnalytics = () => {
                             {(evt.userName || 'G')[0].toUpperCase()}
                           </span>
                           <div>
-                            <strong>{evt.userName || 'Guest Visitor'}</strong>
+                            <strong className="user-name-bold">{evt.userName || 'Guest Visitor'}</strong>
                             <span className="user-email-text">{evt.userEmail || 'guest@store.visitor'}</span>
                           </div>
                         </div>
                       </td>
                       <td>
                         {evt.isRegistered ? (
-                          <span className="registered-pill">Registered Account</span>
+                          <span className="registered-pill">Registered Customer</span>
                         ) : (
                           <span className="guest-pill">Guest Visitor</span>
                         )}
@@ -777,7 +836,7 @@ export const LiveWebsiteAnalytics = () => {
 
       {/* TAB CONTENT 5: LIVE EVENT STREAM */}
       {activeTab === 'stream' && (
-        <div className="analytics-card">
+        <div className="analytics-card premium-card">
           <div className="analytics-card__header">
             <div>
               <h3>⚡ Live Real-Time Website Activity Stream</h3>
@@ -814,7 +873,7 @@ export const LiveWebsiteAnalytics = () => {
               }
 
               return (
-                <div key={evt.id} className="live-feed-item">
+                <div key={evt.id} className="live-feed-item premium-feed-item">
                   <div className="feed-icon-col">{icon}</div>
                   <div className="feed-body-col">
                     <div className="feed-header-line">

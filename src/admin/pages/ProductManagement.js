@@ -496,19 +496,6 @@ export const ProductManagement = () => {
                           <span className="product-sku">{p.sku || `VOY-JW-${p.id}`}</span>
                           {p.barcode && <span className="product-barcode">Barcode: {p.barcode}</span>}
                         </div>
-                        {Array.isArray(p.variants) && p.variants.length > 0 ? (
-                          <div style={{ marginTop: '4px', display: 'flex', gap: '4px', flexWrap: 'wrap' }}>
-                            <span style={{ fontSize: '0.68rem', color: '#854d0e', background: '#fef9c3', padding: '1px 6px', borderRadius: '4px', fontWeight: 600 }}>
-                              {p.variantType || 'Option'}: {p.variants.map((v) => `${typeof v === 'string' ? v : v.name} (${v.price ? `₹${v.price}, ` : ''}${v.quantity !== undefined ? v.quantity : (v.stock !== undefined ? v.stock : '0')} units)`).join(', ')}
-                            </span>
-                          </div>
-                        ) : (
-                          <div style={{ marginTop: '4px' }}>
-                            <span style={{ fontSize: '0.66rem', color: '#64748b', fontStyle: 'italic' }}>
-                              Single option ({p.stock || 0} in stock)
-                            </span>
-                          </div>
-                        )}
                       </div>
                     </td>
                     <td>

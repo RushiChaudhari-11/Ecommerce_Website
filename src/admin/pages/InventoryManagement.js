@@ -1,10 +1,10 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { useAdmin } from '../AdminContext';
 import OrderStatusBadge from '../components/OrderStatusBadge';
 import './InventoryManagement.css';
 
 export const InventoryManagement = () => {
-  const { products, categories, inventoryLogs, adjustStock } = useAdmin();
+  const { products, categories, inventoryLogs } = useAdmin();
 
   // Selected Category - EMPTY by default so products are NOT shown until user selects a category!
   const [selectedCategory, setSelectedCategory] = useState('');
@@ -15,11 +15,8 @@ export const InventoryManagement = () => {
   // Selected product for detailed stock, variants & history modal
   const [selectedProductId, setSelectedProductId] = useState(null);
 
-  // Form states inside product detail modal for updating stock
-  const [restockQty, setRestockQty] = useState(10);
-  const [restockReason, setRestockReason] = useState('Jaipur Workshop Batch Restock');
+  // Selected Variant inside modal (when product has variations)
   const [selectedVariantName, setSelectedVariantName] = useState('');
-  const [isSubmittingRestock, setIsSubmittingRestock] = useState(false);
 
   // Live selected product object
   const selectedProduct = useMemo(() => {
@@ -27,15 +24,40 @@ export const InventoryManagement = () => {
     return products.find((p) => String(p.id) === String(selectedProductId)) || null;
   }, [products, selectedProductId]);
 
+  // When a product is selected, initialize selectedVariantName to the first variant if available
+  useEffect(() => {
+    if (selectedProduct && Array.isArray(selectedProduct.variants) && selectedProduct.variants.length > 0) {
+      const first = selectedProduct.variants[0];
+      const firstName = typeof first === 'object' ? first.name : first;
+      setSelectedVariantName(firstName);
+    } else {
+      setSelectedVariantName('');
+    }
+  }, [selectedProduct]);
+
+  // Current active variant object if product has variants
+  const activeVariantObj = useMemo(() => {
+    if (!selectedProduct || !Array.isArray(selectedProduct.variants) || selectedProduct.variants.length === 0) {
+      return null;
+    }
+    const found = selectedProduct.variants.find((v) => {
+      const name = typeof v === 'object' ? v.name : v;
+      return name === selectedVariantName;
+    });
+    if (!found) {
+      const first = selectedProduct.variants[0];
+      return typeof first === 'object' ? first : { name: first, quantity: selectedProduct.stock, price: selectedProduct.price };
+    }
+    return typeof found === 'object' ? found : { name: found, quantity: selectedProduct.stock, price: selectedProduct.price };
+  }, [selectedProduct, selectedVariantName]);
+
   // Distinct Categories with product count
   const categoryOptions = useMemo(() => {
     const map = new Map();
-    // 1. Categories from actual products
     (products || []).forEach((p) => {
       const cat = p.category ? p.category.trim() : 'Jewellery';
       map.set(cat, (map.get(cat) || 0) + 1);
     });
-    // 2. Categories from admin category collection
     (categories || []).forEach((c) => {
       if (c.name && !map.has(c.name)) {
         map.set(c.name, 0);
@@ -81,39 +103,91 @@ export const InventoryManagement = () => {
   const productLogs = useMemo(() => {
     if (!selectedProduct) return [];
     const pId = String(selectedProduct.id);
-    const pSku = String(selectedProduct.sku || '').toLowerCase();
-    const pName = String(selectedProduct.name || '').toLowerCase();
+    const pSku = String(selectedProduct.sku || '').toLowerCase().trim();
+    const pName = String(selectedProduct.name || '').toLowerCase().trim();
 
     return inventoryLogs.filter((log) => {
-      const matchId = log.productId && String(log.productId) === pId;
-      const matchSku = pSku && log.sku && String(log.sku).toLowerCase() === pSku;
-      const matchName = pName && log.productName && String(log.productName).toLowerCase() === pName;
-      return matchId || matchSku || matchName;
+      const logPId = log.productId ? String(log.productId) : '';
+      const logSku = log.sku ? String(log.sku).toLowerCase().trim() : '';
+      const logName = log.productName ? String(log.productName).toLowerCase().trim() : '';
+
+      if (logPId && pId && logPId === pId) return true;
+      if (logSku && pSku && logSku === pSku) return true;
+      if (!logPId && !logSku && logName && pName && logName === pName) return true;
+      return false;
     });
   }, [selectedProduct, inventoryLogs]);
 
-  // Handle Update Stock / Restock Submission
-  const handlePerformRestock = async (e) => {
-    e.preventDefault();
-    if (!selectedProduct) return;
-    const qty = Number(restockQty);
-    if (!qty || qty === 0) return;
+  // Filter logs strictly for the selected variant (or direct product logs if no variant)
+  const displayedHistoryLogs = useMemo(() => {
+    if (!selectedProduct) return [];
+    if (selectedVariantName) {
+      const targetVar = selectedVariantName.trim().toLowerCase();
+      // Strictly return only logs for this specific variant - no generic fallback
+      const variantLogs = productLogs.filter((log) => {
+        if (!log.variant) return false;
+        const logVar = log.variant.trim().toLowerCase();
+        return logVar === targetVar;
+      });
 
-    setIsSubmittingRestock(true);
-    try {
-      await adjustStock(
-        selectedProduct.id,
-        qty,
-        restockReason || 'Stock Adjustment',
-        selectedVariantName || null
-      );
-      setRestockQty(10);
-    } catch (err) {
-      console.warn('Stock update error:', err);
-    } finally {
-      setIsSubmittingRestock(false);
+      if (variantLogs.length > 0) {
+        return variantLogs;
+      }
+
+      // If no logs recorded yet in database for this specific variant, show current stock entry
+      if (activeVariantObj) {
+        const currentQty = activeVariantObj.quantity !== undefined
+          ? Number(activeVariantObj.quantity)
+          : Number(selectedProduct.stock) || 0;
+        return [
+          {
+            id: `init-${selectedProduct.id}-${selectedVariantName}`,
+            date: selectedProduct.createdAt
+              ? new Date(selectedProduct.createdAt).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' })
+              : new Date().toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' }),
+            previousStock: 0,
+            change: `+${currentQty}`,
+            newStock: currentQty,
+            variant: selectedVariantName,
+            reason: 'Variant Current Catalog Stock',
+            user: 'Admin / Product Setup',
+          },
+        ];
+      }
+      return [];
     }
-  };
+
+    // If product has no variants, show product-level logs
+    const prodLogs = productLogs.filter((log) => {
+      if (!log.variant) return true;
+      const lv = log.variant.trim().toLowerCase();
+      return lv === 'standard' || lv === 'all' || lv === 'all / standard';
+    });
+
+    if (prodLogs.length > 0) {
+      return prodLogs;
+    }
+
+    if (selectedProduct) {
+      const currentQty = Number(selectedProduct.stock) || 0;
+      return [
+        {
+          id: `init-${selectedProduct.id}-std`,
+          date: selectedProduct.createdAt
+            ? new Date(selectedProduct.createdAt).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' })
+            : new Date().toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' }),
+          previousStock: 0,
+          change: `+${currentQty}`,
+          newStock: currentQty,
+          variant: 'Standard',
+          reason: 'Initial Product Stock',
+          user: 'Admin / Product Setup',
+        },
+      ];
+    }
+
+    return [];
+  }, [productLogs, selectedVariantName, selectedProduct, activeVariantObj]);
 
   // Inventory Metrics
   const totalStockUnits = products.reduce((sum, p) => sum + (Number(p.stock) || 0), 0);
@@ -131,7 +205,7 @@ export const InventoryManagement = () => {
         <div>
           <h1 className="admin-page-title">Jaipur Warehouse & Inventory Cockpit</h1>
           <p className="admin-page-subtitle">
-            Select a category to view its products, inspect stock status, view old stock changes history, and update stock.
+            Select a category to view its products, inspect variant options, check live stock, and review accurate change history.
           </p>
         </div>
       </div>
@@ -380,7 +454,7 @@ export const InventoryManagement = () => {
                                   setSelectedProductId(p.id);
                                 }}
                               >
-                                <span>📊 View History & Update Stock ➔</span>
+                                <span>📊 View Stock & History ➔</span>
                               </button>
                             </td>
                           </tr>
@@ -464,7 +538,7 @@ export const InventoryManagement = () => {
         </div>
       )}
 
-      {/* ================= PRODUCT DETAILS, HISTORY & UPDATE STOCK MODAL ================= */}
+      {/* ================= PRODUCT DETAILS, VARIANT SELECTOR & HISTORY MODAL ================= */}
       {selectedProduct && (
         <div className="inv-modal-backdrop" onClick={() => setSelectedProductId(null)}>
           <div className="inv-modal-card" onClick={(e) => e.stopPropagation()}>
@@ -488,6 +562,8 @@ export const InventoryManagement = () => {
                     <span className="sku-sub">SKU: {selectedProduct.sku || `VOY-JW-${selectedProduct.id}`}</span>
                     <span>•</span>
                     <strong className="price-bold">₹{Number(selectedProduct.price || 0).toLocaleString('en-IN')}</strong>
+                    <span>•</span>
+                    <span className="total-stock-header-pill">Total Stock: {selectedProduct.stock} units</span>
                   </div>
                 </div>
               </div>
@@ -502,161 +578,107 @@ export const InventoryManagement = () => {
 
             {/* Modal Body */}
             <div className="inv-modal-body">
-              {/* Top Stock Overview Cards */}
-              <div className="inv-detail-kpi-grid">
-                <div className="inv-detail-kpi-box">
-                  <span className="inv-detail-kpi-label">Current Stock Available</span>
-                  <strong className="inv-detail-kpi-val">{selectedProduct.stock} units</strong>
-                  <span className="inv-detail-kpi-sub">Total units currently in warehouse</span>
-                </div>
-
-                <div className="inv-detail-kpi-box">
-                  <span className="inv-detail-kpi-label">Availability Status</span>
-                  <div style={{ marginTop: '4px' }}>
-                    <OrderStatusBadge
-                      status={
-                        !selectedProduct.stock || Number(selectedProduct.stock) === 0
-                          ? 'Out of Stock'
-                          : Number(selectedProduct.stock) <= 5
-                          ? 'Low Stock'
-                          : 'In Stock'
-                      }
-                    />
+              {/* ================= VARIANT SELECTION (IF PRODUCT HAS VARIANTS) ================= */}
+              {Array.isArray(selectedProduct.variants) && selectedProduct.variants.length > 0 ? (
+                <div className="inv-modal-section inv-variant-selector-card">
+                  <div className="inv-section-title-row">
+                    <h3>💎 Select Variant</h3>
+                    <span className="inv-section-hint">
+                      Click a variant below to see its specific stock units and inspect real-time change history.
+                    </span>
                   </div>
-                  <span className="inv-detail-kpi-sub">
-                    {Number(selectedProduct.stock) > 0 ? 'Purchasable by live shoppers' : 'Sold out on storefront'}
-                  </span>
-                </div>
 
-                <div className="inv-detail-kpi-box">
-                  <span className="inv-detail-kpi-label">Total Product Valuation</span>
-                  <strong className="inv-detail-kpi-val" style={{ color: '#c87b62' }}>
-                    ₹{(Number(selectedProduct.price || 0) * Number(selectedProduct.stock || 0)).toLocaleString('en-IN')}
-                  </strong>
-                  <span className="inv-detail-kpi-sub">Stock × Selling Price</span>
-                </div>
-              </div>
+                  {/* Variant Selection Tabs / Pills */}
+                  <div className="inv-variant-pills-row">
+                    {selectedProduct.variants.map((v, i) => {
+                      const vName = typeof v === 'object' ? v.name : v;
+                      const vPrice = typeof v === 'object' && v.price ? Number(v.price) : Number(selectedProduct.price);
+                      const vQty = typeof v === 'object' && v.quantity !== undefined ? Number(v.quantity) : Number(selectedProduct.stock);
+                      const isSelected = selectedVariantName === vName;
 
-              {/* 1. STOCK UPDATE OPTION ("update cha option") */}
-              <div className="inv-modal-section inv-adjust-tool-section">
-                <div className="inv-section-title-row">
-                  <h3>⚡ Update Product Stock</h3>
-                  <span className="inv-section-hint">
-                    Add new restock quantity or deduct stock. Automatically updates Cloud Firestore and writes to history log.
-                  </span>
-                </div>
-
-                <form onSubmit={handlePerformRestock} className="inv-adjust-form">
-                  <div className="inv-form-grid">
-                    {Array.isArray(selectedProduct.variants) && selectedProduct.variants.length > 0 && (
-                      <div className="inv-form-group">
-                        <label>Target Variant:</label>
-                        <select
-                          value={selectedVariantName}
-                          onChange={(e) => setSelectedVariantName(e.target.value)}
-                          className="admin-select"
+                      return (
+                        <button
+                          key={i}
+                          type="button"
+                          className={`inv-variant-choice-btn ${isSelected ? 'inv-variant-choice-btn--active' : ''}`}
+                          onClick={() => setSelectedVariantName(vName)}
                         >
-                          <option value="">All Variants (Proportional Restock)</option>
-                          {selectedProduct.variants.map((v, i) => {
-                            const name = typeof v === 'object' ? v.name : v;
-                            const qty = typeof v === 'object' && v.quantity !== undefined ? v.quantity : selectedProduct.stock;
-                            return (
-                              <option key={i} value={name}>
-                                {name} (Current: {qty} units)
-                              </option>
-                            );
-                          })}
-                        </select>
-                      </div>
-                    )}
+                          <span className="inv-var-choice-name">✨ {vName}</span>
+                          <span className="inv-var-choice-meta">₹{vPrice.toLocaleString('en-IN')} • {vQty} units</span>
+                          {isSelected && <span className="inv-var-choice-active-dot" />}
+                        </button>
+                      );
+                    })}
+                  </div>
 
-                    <div className="inv-form-group">
-                      <label>Quantity to Add / Adjust:</label>
-                      <div className="inv-quick-qty-group">
-                        <input
-                          type="number"
-                          value={restockQty}
-                          onChange={(e) => setRestockQty(parseInt(e.target.value, 10) || 0)}
-                          className="inv-qty-input"
-                          placeholder="e.g. 10"
-                          required
+                  {/* Selected Variant Highlight Box */}
+                  {activeVariantObj && (
+                    <div className="inv-selected-variant-focus-box">
+                      <div className="focus-box-left">
+                        <span className="focus-badge">SELECTED VARIANT</span>
+                        <h4 className="focus-name">{activeVariantObj.name || selectedVariantName}</h4>
+                        <div className="focus-meta-tags">
+                          <span className="focus-price">Price: ₹{Number(activeVariantObj.price || selectedProduct.price).toLocaleString('en-IN')}</span>
+                          <span className={`stock-number-pill ${(Number(activeVariantObj.quantity) || 0) <= 0 ? 'stock-empty' : (Number(activeVariantObj.quantity) || 0) <= 5 ? 'stock-low' : 'stock-good'}`}>
+                            {activeVariantObj.quantity !== undefined ? activeVariantObj.quantity : selectedProduct.stock} units in stock
+                          </span>
+                        </div>
+                      </div>
+                      <div className="focus-box-right">
+                        <OrderStatusBadge status={(Number(activeVariantObj.quantity) || 0) > 0 ? 'In Stock' : 'Out of Stock'} />
+                      </div>
+                    </div>
+                  )}
+                </div>
+              ) : (
+                /* ================= NO VARIANTS: DIRECT PRODUCT STOCK ================= */
+                <div className="inv-modal-section">
+                  {/* Top Stock Overview Cards for Single Product */}
+                  <div className="inv-detail-kpi-grid">
+                    <div className="inv-detail-kpi-box">
+                      <span className="inv-detail-kpi-label">Current Stock Available</span>
+                      <strong className="inv-detail-kpi-val">{selectedProduct.stock} units</strong>
+                      <span className="inv-detail-kpi-sub">Standard item warehouse stock</span>
+                    </div>
+
+                    <div className="inv-detail-kpi-box">
+                      <span className="inv-detail-kpi-label">Availability Status</span>
+                      <div style={{ marginTop: '4px' }}>
+                        <OrderStatusBadge
+                          status={
+                            !selectedProduct.stock || Number(selectedProduct.stock) === 0
+                              ? 'Out of Stock'
+                              : Number(selectedProduct.stock) <= 5
+                              ? 'Low Stock'
+                              : 'In Stock'
+                          }
                         />
-                        <button
-                          type="button"
-                          className="inv-quick-pill"
-                          onClick={() => setRestockQty(5)}
-                        >
-                          +5
-                        </button>
-                        <button
-                          type="button"
-                          className="inv-quick-pill"
-                          onClick={() => setRestockQty(10)}
-                        >
-                          +10
-                        </button>
-                        <button
-                          type="button"
-                          className="inv-quick-pill"
-                          onClick={() => setRestockQty(25)}
-                        >
-                          +25
-                        </button>
-                        <button
-                          type="button"
-                          className="inv-quick-pill"
-                          onClick={() => setRestockQty(50)}
-                        >
-                          +50
-                        </button>
-                        <button
-                          type="button"
-                          className="inv-quick-pill inv-quick-pill--minus"
-                          onClick={() => setRestockQty(-1)}
-                          title="Reduce 1 unit"
-                        >
-                          -1
-                        </button>
                       </div>
+                      <span className="inv-detail-kpi-sub">
+                        {Number(selectedProduct.stock) > 0 ? 'Purchasable on store' : 'Sold out'}
+                      </span>
                     </div>
 
-                    <div className="inv-form-group">
-                      <label>Reason / Note for Stock Change:</label>
-                      <input
-                        type="text"
-                        value={restockReason}
-                        onChange={(e) => setRestockReason(e.target.value)}
-                        className="inv-reason-input"
-                        placeholder="e.g. Jaipur Workshop batch delivery, physical recount..."
-                        required
-                      />
+                    <div className="inv-detail-kpi-box">
+                      <span className="inv-detail-kpi-label">Total Product Valuation</span>
+                      <strong className="inv-detail-kpi-val" style={{ color: '#c87b62' }}>
+                        ₹{(Number(selectedProduct.price || 0) * Number(selectedProduct.stock || 0)).toLocaleString('en-IN')}
+                      </strong>
+                      <span className="inv-detail-kpi-sub">Stock × Selling Price</span>
                     </div>
                   </div>
+                </div>
+              )}
 
-                  <div className="inv-form-actions">
-                    <button
-                      type="submit"
-                      disabled={isSubmittingRestock || !restockQty}
-                      className="admin-btn admin-btn--primary inv-submit-btn"
-                    >
-                      {isSubmittingRestock ? (
-                        <span>Updating Stock...</span>
-                      ) : (
-                        <span>
-                          ✓ Update Stock & Record in History ({restockQty >= 0 ? `+${restockQty}` : restockQty} units)
-                        </span>
-                      )}
-                    </button>
-                  </div>
-                </form>
-              </div>
-
-              {/* 2. COMPLETE STOCK HISTORY ("old stock kadhi kadhi change kela ani kiti kela") */}
+              {/* ================= STOCK HISTORY LEDGER ================= */}
               <div className="inv-modal-section">
                 <div className="inv-section-title-row">
-                  <h3>📜 Stock Change History (Old Stock & Adjustments Ledger)</h3>
+                  <h3>
+                    📜 Stock Change History{' '}
+                    {selectedVariantName ? `(Variant: "${selectedVariantName}")` : '(Product Ledger)'}
+                  </h3>
                   <span className="inv-section-hint">
-                    Chronological history of when old stock was changed, previous stock, quantity adjusted, and resulting new stock.
+                    Chronological history of when old stock was changed, previous stock, quantity adjusted, and new stock.
                   </span>
                 </div>
 
@@ -664,17 +686,17 @@ export const InventoryManagement = () => {
                   <table className="inv-history-table">
                     <thead>
                       <tr>
-                        <th>Date & Time ("Kadhi Change Kela")</th>
-                        <th>Old Stock ("Pahili Kiti Hoti")</th>
-                        <th>Quantity Changed ("Kiti Change Kela")</th>
-                        <th>New Stock ("Atta Kiti Ahe")</th>
+                        <th>Date & Time</th>
+                        <th>Previous Stock</th>
+                        <th>Quantity Adjusted</th>
+                        <th>New Stock</th>
                         <th>Variant</th>
                         <th>Reason / Event</th>
                         <th>Action By</th>
                       </tr>
                     </thead>
                     <tbody>
-                      {productLogs.map((log) => {
+                      {displayedHistoryLogs.map((log) => {
                         const changeStr = String(log.change || '');
                         const isPlus = changeStr.startsWith('+');
 
@@ -699,7 +721,7 @@ export const InventoryManagement = () => {
                               </strong>
                             </td>
                             <td>
-                              <span className="variant-tag">{log.variant || 'All / Standard'}</span>
+                              <span className="variant-tag">{log.variant || 'Standard'}</span>
                             </td>
                             <td>
                               <span className="log-reason-pill">{log.reason || 'Stock Update'}</span>
@@ -711,29 +733,10 @@ export const InventoryManagement = () => {
                         );
                       })}
 
-                      {/* If no logs exist yet, show initial catalog baseline entry */}
-                      {productLogs.length === 0 && (
+                      {displayedHistoryLogs.length === 0 && (
                         <tr>
-                          <td>
-                            <span className="inv-log-date">Product Catalog Setup</span>
-                          </td>
-                          <td>
-                            <span className="inv-prev-stock-val">0 units</span>
-                          </td>
-                          <td>
-                            <span className="log-change-badge change-plus">▲ +{selectedProduct.stock}</span>
-                          </td>
-                          <td>
-                            <strong className="inv-new-stock-val">{selectedProduct.stock} units</strong>
-                          </td>
-                          <td>
-                            <span className="variant-tag">All / Standard</span>
-                          </td>
-                          <td>
-                            <span className="log-reason-pill">Initial Catalog Stock Baseline</span>
-                          </td>
-                          <td>
-                            <span className="log-user">System / Admin</span>
+                          <td colSpan="7" style={{ textAlign: 'center', padding: '36px 16px', color: '#94a3b8', fontSize: '13px' }}>
+                            No stock changes recorded for {selectedVariantName ? `variant "${selectedVariantName}"` : 'this product'}.
                           </td>
                         </tr>
                       )}
@@ -741,58 +744,6 @@ export const InventoryManagement = () => {
                   </table>
                 </div>
               </div>
-
-              {/* 3. VARIANTS BREAKDOWN (IF VARIANTS EXIST) */}
-              {Array.isArray(selectedProduct.variants) && selectedProduct.variants.length > 0 && (
-                <div className="inv-modal-section">
-                  <div className="inv-section-title-row">
-                    <h3>💎 Product Variants Breakdown</h3>
-                    <span className="inv-section-hint">
-                      Individual variants with their respective prices and stock availability.
-                    </span>
-                  </div>
-
-                  <div className="inv-variants-table-wrap">
-                    <table className="inv-variants-table">
-                      <thead>
-                        <tr>
-                          <th>Variant Name</th>
-                          <th>Price</th>
-                          <th>Stock Units</th>
-                          <th>Status</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {selectedProduct.variants.map((v, idx) => {
-                          const vName = typeof v === 'object' ? v.name : v;
-                          const vPrice = typeof v === 'object' && v.price ? Number(v.price) : Number(selectedProduct.price);
-                          const vQty = typeof v === 'object' && v.quantity !== undefined ? Number(v.quantity) : Number(selectedProduct.stock);
-                          const isVInStock = vQty > 0;
-
-                          return (
-                            <tr key={idx}>
-                              <td>
-                                <strong className="variant-name-bold">✨ {vName}</strong>
-                              </td>
-                              <td>₹{vPrice.toLocaleString('en-IN')}</td>
-                              <td>
-                                <span className={`stock-number-pill ${vQty <= 0 ? 'stock-empty' : vQty <= 5 ? 'stock-low' : 'stock-good'}`}>
-                                  {vQty} units
-                                </span>
-                              </td>
-                              <td>
-                                <span className={`status-badge status--${isVInStock ? 'active' : 'inactive'}`}>
-                                  ● {isVInStock ? 'In Stock' : 'Out of Stock'}
-                                </span>
-                              </td>
-                            </tr>
-                          );
-                        })}
-                      </tbody>
-                    </table>
-                  </div>
-                </div>
-              )}
             </div>
           </div>
         </div>

@@ -153,6 +153,7 @@ export const deductProductInventoryInFirestore = async (orderItems) => {
         const logDocRef = doc(db, COLLECTIONS.INVENTORY_LOGS, `log-${Date.now()}-${prodId}`);
         await setDoc(logDocRef, {
           id: `log-${Date.now()}-${prodId}`,
+          productId: prodId,
           date: new Date().toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' }),
           productName: product.name || item.name || `Product #${prodId}`,
           sku: product.sku || item.sku || `VOY-JW-${prodId}`,
@@ -258,6 +259,7 @@ export const restoreProductInventoryInFirestore = async (orderItems, orderId = '
         const logDocRef = doc(db, COLLECTIONS.INVENTORY_LOGS, `log-${Date.now()}-${prodId}`);
         await setDoc(logDocRef, {
           id: `log-${Date.now()}-${prodId}`,
+          productId: prodId,
           date: new Date().toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' }),
           productName: product.name || item.name || `Product #${prodId}`,
           sku: product.sku || item.sku || `VOY-JW-${prodId}`,

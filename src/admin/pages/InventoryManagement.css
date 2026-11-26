@@ -555,6 +555,133 @@
   color: #94a3b8;
 }
 
+.total-stock-header-pill {
+  background: #f1f5f9;
+  color: #334155;
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+/* Variant Selector Inside Modal */
+.inv-variant-selector-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.inv-variant-pills-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.inv-variant-choice-btn {
+  background: #f8fafc;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 10px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+  text-align: left;
+}
+
+.inv-variant-choice-btn:hover {
+  background: #f1f5f9;
+  border-color: #94a3b8;
+  transform: translateY(-2px);
+}
+
+.inv-variant-choice-btn--active {
+  background: #fffafa !important;
+  border-color: #9b2c2c !important;
+  box-shadow: 0 4px 12px rgba(155, 44, 44, 0.15);
+}
+
+.inv-var-choice-name {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.inv-var-choice-meta {
+  font-size: 0.76rem;
+  color: #64748b;
+  font-weight: 600;
+}
+
+.inv-var-choice-active-dot {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #9b2c2c;
+}
+
+.inv-selected-variant-focus-box {
+  background: #fafaf9;
+  border: 1px solid #e7e5e4;
+  border-radius: 10px;
+  padding: 16px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.focus-box-left {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.focus-badge {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  color: #9b2c2c;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+.focus-name {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #1c1917;
+}
+
+.focus-meta-tags {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.focus-price {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #44403c;
+}
+
+.inv-variant-update-box {
+  background: #ffffff;
+  border: 1px dashed #cbd5e1;
+  border-radius: 10px;
+  padding: 18px;
+}
+
 /* Sections in Modal */
 .inv-modal-section {
   border: 1px solid #eef0f3;
