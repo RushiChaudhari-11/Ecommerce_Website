@@ -1,0 +1,1407 @@
+/* ========== VOYLLA WOMEN'S COLLECTION PAGE STYLING ========== */
+.voylla-women-page {
+  background-color: #ffffff;
+  color: #2b2b2b;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+  box-sizing: border-box;
+}
+
+.voylla-women-container {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 32px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Breadcrumbs Strip */
+.voylla-breadcrumb-strip {
+  background-color: #fbf9f6;
+  border-bottom: 1px solid #f0eae4;
+  padding: 12px 0;
+}
+
+.voylla-breadcrumb-strip .voylla-women-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.voylla-breadcrumbs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Lato', sans-serif;
+  font-size: 0.82rem;
+}
+
+.voylla-breadcrumb-link {
+  background: none;
+  border: none;
+  padding: 0;
+  color: #777777;
+  cursor: pointer;
+  transition: color 0.2s ease;
+  font-size: inherit;
+  font-family: inherit;
+}
+
+.voylla-breadcrumb-link:hover {
+  color: #c87b62;
+}
+
+.voylla-breadcrumb-sep {
+  color: #bbb;
+  font-size: 0.75rem;
+}
+
+.voylla-breadcrumb-current {
+  color: #222222;
+  font-weight: 600;
+}
+
+.voylla-breadcrumb-count {
+  font-family: 'Lato', sans-serif;
+  font-size: 0.8rem;
+  color: #888888;
+}
+
+/* Collection Hero Banner */
+.voylla-women-hero {
+  position: relative;
+  width: 100%;
+  height: 240px;
+  background-color: #2c1a16;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+.voylla-women-hero__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.voylla-women-hero__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
+  opacity: 0.65;
+  filter: contrast(1.05);
+}
+
+.voylla-women-hero__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(25, 12, 9, 0.85) 0%,
+    rgba(35, 18, 14, 0.6) 50%,
+    rgba(25, 12, 9, 0.2) 100%
+  );
+}
+
+.voylla-women-hero__content {
+  position: relative;
+  z-index: 2;
+  color: #ffffff;
+  max-width: 650px;
+}
+
+.voylla-women-hero__tag {
+  display: inline-block;
+  font-family: 'Lato', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  color: #e5bf88;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+}
+
+.voylla-women-hero__title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 2.4rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin: 0 0 10px 0;
+  color: #ffffff;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+.voylla-women-hero__desc {
+  font-family: 'Lato', sans-serif;
+  font-size: 0.92rem;
+  color: rgba(255, 255, 255, 0.88);
+  line-height: 1.5;
+  margin: 0;
+  font-weight: 300;
+}
+
+/* Subcategory Quick Filter Strip */
+.voylla-subcat-strip {
+  background-color: #ffffff;
+  border-bottom: 1px solid #f0eae4;
+  padding: 16px 0;
+}
+
+.voylla-subcat-track {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  padding: 4px 0;
+}
+
+.voylla-subcat-track::-webkit-scrollbar {
+  display: none;
+}
+
+.voylla-subcat-chip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #fbf9f6;
+  border: 1px solid #e8e2dc;
+  border-radius: 28px;
+  padding: 6px 18px 6px 8px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.25s ease;
+  flex-shrink: 0;
+}
+
+.voylla-subcat-chip:hover {
+  border-color: #df9781;
+  background-color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.voylla-subcat-chip--active {
+  background-color: #df9781;
+  border-color: #df9781;
+  box-shadow: 0 3px 10px rgba(223, 151, 129, 0.35);
+}
+
+.voylla-subcat-chip__img {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+  background-color: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.voylla-subcat-chip__label {
+  font-family: 'Lato', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #444444;
+  letter-spacing: 0.4px;
+}
+
+.voylla-subcat-chip--active .voylla-subcat-chip__label {
+  color: #ffffff;
+}
+
+/* Catalog Main Layout */
+.voylla-catalog-section {
+  padding: 36px 0 72px;
+  flex: 1;
+}
+
+.voylla-catalog-layout {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 36px;
+  align-items: start;
+  transition: grid-template-columns 0.25s ease;
+}
+
+.voylla-catalog-layout--full {
+  grid-template-columns: 1fr !important;
+}
+
+/* Filter Backdrop Overlay (Mobile) */
+.voylla-filter-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+  z-index: 14999;
+  animation: voyllaFadeIn 0.2s ease forwards;
+}
+
+@keyframes voyllaFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Left Filter Sidebar (Desktop Sticky & Mobile Slide-in) */
+.voylla-filter-sidebar {
+  background: #ffffff;
+  border: 1px solid #f0ebe5;
+  border-radius: 4px;
+  padding: 0;
+  position: sticky;
+  top: 96px;
+  max-height: calc(100vh - 116px);
+  overflow-y: auto;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+}
+
+.voylla-filter-sidebar--desktop-hidden {
+  display: none !important;
+}
+
+/* Sticky Header with Title, Badge, Clear and FIXED CLOSE BUTTON */
+.voylla-filter-sidebar__header {
+  position: sticky;
+  top: 0;
+  z-index: 25;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid #f0ebe5;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.02);
+}
+
+.voylla-filter-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.voylla-filter-header-icon {
+  color: #c87b62;
+  flex-shrink: 0;
+}
+
+.voylla-filter-sidebar__title {
+  font-family: 'Lato', sans-serif;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #222222;
+  letter-spacing: 1.2px;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.voylla-filter-badge {
+  background-color: #df9781;
+  color: #ffffff;
+  font-size: 0.7rem;
+  font-weight: 700;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.voylla-filter-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.voylla-clear-btn {
+  background: none;
+  border: none;
+  color: #c87b62;
+  font-family: 'Lato', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0;
+  text-decoration: underline;
+  transition: color 0.2s ease;
+}
+
+.voylla-clear-btn:hover {
+  color: #a35d47;
+}
+
+/* Fixed-position Close Button in both responsive mobile and desktop view */
+.voylla-filter-close-btn {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  min-width: 32px;
+  min-height: 32px;
+  border-radius: 50%;
+  background: #f7f4f0;
+  border: 1px solid #e4dacd;
+  color: #2b2b2b;
+  cursor: pointer;
+  padding: 0;
+  margin: 0;
+  transition: all 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+  outline: none;
+}
+
+.voylla-filter-close-btn:hover {
+  background: #c87b62;
+  border-color: #c87b62;
+  color: #ffffff;
+  transform: rotate(90deg) scale(1.05);
+  box-shadow: 0 2px 8px rgba(200, 123, 98, 0.35);
+}
+
+.voylla-filter-close-btn svg {
+  display: block;
+  stroke: currentColor;
+}
+
+.voylla-mobile-filter-close {
+  display: none;
+}
+
+/* Scrollable Filter Body */
+.voylla-filter-sidebar__body {
+  padding: 0 20px 10px 20px;
+}
+
+/* Mobile Sticky Footer Actions (Hidden on Desktop) */
+.voylla-mobile-filter-footer {
+  display: none;
+}
+
+.voylla-filter-group {
+  margin-bottom: 24px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #f6f2ee;
+}
+
+.voylla-filter-group:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.voylla-filter-group__heading {
+  font-family: 'Lato', sans-serif;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #333333;
+  margin: 0 0 12px 0;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+}
+
+.voylla-filter-options {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.voylla-filter-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  font-family: 'Lato', sans-serif;
+  font-size: 0.84rem;
+  color: #555555;
+  transition: color 0.2s ease;
+  user-select: none;
+}
+
+.voylla-filter-checkbox:hover {
+  color: #c87b62;
+}
+
+.voylla-filter-checkbox input {
+  display: none;
+}
+
+.voylla-custom-radio {
+  width: 16px;
+  height: 16px;
+  border: 1.5px solid #ccc;
+  border-radius: 50%;
+  display: inline-block;
+  position: relative;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.voylla-filter-checkbox input:checked + .voylla-custom-radio {
+  border-color: #df9781;
+}
+
+.voylla-filter-checkbox input:checked + .voylla-custom-radio::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #df9781;
+}
+
+/* Right Catalog Content */
+.voylla-catalog-content {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Toolbar */
+.voylla-catalog-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #fbf9f6;
+  border: 1px solid #f0ebe5;
+  border-radius: 4px;
+  padding: 12px 20px;
+  margin-bottom: 18px;
+}
+
+.voylla-toolbar-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.voylla-filter-toggle-btn,
+.voylla-mobile-filter-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #ffffff;
+  border: 1px solid #e0d8cf;
+  border-radius: 4px;
+  padding: 8px 14px;
+  font-family: 'Lato', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #333333;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.voylla-filter-toggle-btn:hover,
+.voylla-mobile-filter-btn:hover {
+  background: #fbf9f6;
+  border-color: #c87b62;
+  color: #c87b62;
+}
+
+.voylla-results-count {
+  font-family: 'Lato', sans-serif;
+  font-size: 0.85rem;
+  color: #666666;
+}
+
+.voylla-results-count strong {
+  color: #222222;
+}
+
+.voylla-toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+/* Grid Switcher */
+.voylla-grid-switcher {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.voylla-grid-switch-btn {
+  display: flex;
+  gap: 2px;
+  padding: 6px 8px;
+  background: #ffffff;
+  border: 1px solid #e2ddd7;
+  border-radius: 3px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.voylla-grid-switch-btn span {
+  width: 3px;
+  height: 14px;
+  background-color: #999999;
+  border-radius: 1px;
+}
+
+.voylla-grid-switch-btn--active {
+  border-color: #df9781;
+  background-color: #fff6f3;
+}
+
+.voylla-grid-switch-btn--active span {
+  background-color: #df9781;
+}
+
+/* Custom Luxury Sort Dropdown */
+.voylla-sort-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.voylla-sort-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #ffffff;
+  border: 1px solid #e0d8cf;
+  border-radius: 4px;
+  padding: 6px 12px;
+  font-family: 'Lato', sans-serif;
+  font-size: 0.82rem;
+  color: #222222;
+  cursor: pointer;
+  outline: none;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.voylla-sort-trigger:hover,
+.voylla-sort-trigger--open {
+  border-color: #df9781;
+  background-color: #fdfaf8;
+}
+
+.voylla-sort-label {
+  font-family: 'Lato', sans-serif;
+  font-size: 0.82rem;
+  color: #666666;
+}
+
+.voylla-sort-current-val {
+  font-family: 'Lato', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #222222;
+}
+
+.voylla-sort-arrow {
+  color: #777;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.voylla-sort-arrow--open {
+  transform: rotate(180deg);
+  color: #df9781;
+}
+
+/* Dropdown Menu Anchored to Right to Prevent Screen Edge Spillage */
+.voylla-sort-dropdown-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  left: auto;
+  min-width: 170px;
+  max-width: 230px;
+  background: #ffffff;
+  border: 1px solid #e5dfd8;
+  border-radius: 6px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.12);
+  z-index: 1000;
+  padding: 6px 0;
+  display: flex;
+  flex-direction: column;
+  animation: sortDropdownSlide 0.18s ease-out;
+}
+
+@keyframes sortDropdownSlide {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.voylla-sort-dropdown-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 14px;
+  font-family: 'Lato', sans-serif;
+  font-size: 0.82rem;
+  color: #333333;
+  cursor: pointer;
+  background: none;
+  border: none;
+  text-align: left;
+  width: 100%;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.voylla-sort-dropdown-item:hover {
+  background-color: #faf5f0;
+  color: #c87b62;
+}
+
+.voylla-sort-dropdown-item--active {
+  color: #c87b62;
+  font-weight: 700;
+  background-color: #fbf6f2;
+}
+
+.voylla-sort-check {
+  color: #c87b62;
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+/* Active Filter Chips */
+.voylla-active-chips {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+  padding: 6px 0;
+}
+
+.voylla-chips-label {
+  font-family: 'Lato', sans-serif;
+  font-size: 0.8rem;
+  color: #777777;
+}
+
+.voylla-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background-color: #fff4f0;
+  border: 1px solid #f2cfc4;
+  color: #c87b62;
+  font-family: 'Lato', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 14px;
+}
+
+.voylla-chip button {
+  background: none;
+  border: none;
+  color: #c87b62;
+  cursor: pointer;
+  font-size: 0.85rem;
+  padding: 0;
+  line-height: 1;
+}
+
+.voylla-chip-clear {
+  background: none;
+  border: none;
+  color: #888888;
+  font-family: 'Lato', sans-serif;
+  font-size: 0.78rem;
+  text-decoration: underline;
+  cursor: pointer;
+  margin-left: 6px;
+}
+
+.voylla-chip-clear:hover {
+  color: #222222;
+}
+
+/* Products Grid */
+.voylla-products-grid {
+  display: grid;
+  gap: 22px;
+  margin-bottom: 40px;
+}
+
+.voylla-products-grid--cols-4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.voylla-products-grid--cols-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+/* Individual Grid Card */
+.voylla-grid-card {
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  border: 1px solid #f2ede7;
+  border-radius: 3px;
+  overflow: hidden;
+  transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.3s ease;
+}
+
+.voylla-grid-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+.voylla-grid-card__img-box {
+  width: 100%;
+  aspect-ratio: 1 / 1.08;
+  background-color: #f8f5f0;
+  position: relative;
+  overflow: hidden;
+}
+
+.voylla-grid-card__link {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.voylla-grid-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+  display: block;
+  image-rendering: -webkit-optimize-contrast;
+}
+
+.voylla-grid-card:hover .voylla-grid-card__img {
+  transform: scale(1.06);
+}
+
+.voylla-grid-card__discount {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background-color: #e5a494;
+  color: #3d1b14;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 4px 8px;
+  border-radius: 2px;
+  z-index: 2;
+}
+
+.voylla-grid-card__badge-tag {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background-color: #2c1a16;
+  color: #e5bf88;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  padding: 3px 8px;
+  border-radius: 2px;
+  z-index: 2;
+  text-transform: uppercase;
+}
+
+.voylla-grid-card__wishlist {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 2;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.voylla-grid-card__wishlist:hover {
+  transform: scale(1.15);
+  background: #ffffff;
+}
+
+.voylla-grid-card__wishlist--active svg {
+  fill: #c87b62;
+  stroke: #c87b62;
+}
+
+/* Card Info */
+.voylla-grid-card__info {
+  padding: 14px 14px 16px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.voylla-grid-card__rating {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 6px;
+}
+
+.voylla-grid-card__star {
+  color: #f59e0b;
+  font-size: 0.82rem;
+}
+
+.voylla-grid-card__score {
+  font-family: 'Lato', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #333333;
+}
+
+.voylla-grid-card__count {
+  font-family: 'Lato', sans-serif;
+  font-size: 0.74rem;
+  color: #888888;
+}
+
+.voylla-grid-card__title {
+  font-family: 'Lato', -apple-system, sans-serif;
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: #2b2b2b;
+  text-decoration: none;
+  line-height: 1.35;
+  margin-bottom: 10px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 36px;
+  transition: color 0.2s ease;
+}
+
+.voylla-grid-card__title:hover {
+  color: #c87b62;
+}
+
+.voylla-grid-card__pricing {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 14px;
+  margin-top: auto;
+}
+
+.voylla-grid-card__original-price {
+  font-family: 'Lato', sans-serif;
+  font-size: 0.82rem;
+  color: #8c8c8c;
+  text-decoration: line-through;
+}
+
+.voylla-grid-card__current-price {
+  font-family: 'Lato', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #1a1a1a;
+}
+
+.voylla-grid-card__btn {
+  width: 100%;
+  background-color: #df9781;
+  color: #ffffff;
+  font-family: 'Lato', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  border: none;
+  border-radius: 2px;
+  padding: 11px 12px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  box-shadow: 0 2px 6px rgba(223, 151, 129, 0.25);
+}
+
+.voylla-grid-card__btn:hover {
+  background-color: #c87b62;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(200, 123, 98, 0.4);
+}
+
+.voylla-grid-card__btn--added {
+  background-color: #27ae60;
+  box-shadow: 0 4px 12px rgba(39, 174, 96, 0.4);
+}
+
+/* No Products Found */
+.voylla-no-products {
+  text-align: center;
+  padding: 60px 20px;
+  background: #fbf9f6;
+  border: 1px dashed #e2dad2;
+  border-radius: 4px;
+}
+
+.voylla-no-products h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.35rem;
+  color: #333333;
+  margin: 16px 0 8px;
+}
+
+.voylla-no-products p {
+  color: #777777;
+  font-size: 0.88rem;
+  margin-bottom: 20px;
+}
+
+.voylla-btn-primary {
+  background-color: #df9781;
+  color: #ffffff;
+  border: none;
+  padding: 12px 28px;
+  font-family: 'Lato', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  border-radius: 2px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.voylla-btn-primary:hover {
+  background-color: #c87b62;
+}
+
+/* Load More Section */
+.voylla-load-more-wrap {
+  text-align: center;
+  margin: 20px auto 30px;
+  max-width: 360px;
+  width: 100%;
+}
+
+.voylla-load-more__text {
+  font-family: 'Lato', sans-serif;
+  font-size: 0.82rem;
+  color: #777777;
+  margin-bottom: 10px;
+}
+
+.voylla-load-more__bar {
+  width: 100%;
+  height: 4px;
+  background-color: #eae5df;
+  border-radius: 2px;
+  overflow: hidden;
+  margin-bottom: 18px;
+}
+
+.voylla-load-more__fill {
+  height: 100%;
+  background-color: #df9781;
+  border-radius: 2px;
+  transition: width 0.3s ease;
+}
+
+.voylla-load-more-btn {
+  background: transparent;
+  border: 1.5px solid #df9781;
+  color: #c87b62;
+  font-family: 'Lato', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  padding: 12px 32px;
+  border-radius: 2px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.voylla-load-more-btn:hover {
+  background-color: #df9781;
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(223, 151, 129, 0.35);
+}
+
+/* Responsive Media Queries */
+@media (max-width: 1200px) {
+  .voylla-catalog-layout {
+    grid-template-columns: 240px 1fr;
+    gap: 24px;
+  }
+  .voylla-products-grid--cols-4 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 992px) {
+  .voylla-catalog-layout {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* Slide-in Mobile Filter Drawer - ELEVATED ABOVE SITE HEADER & ALL OTHER ELEMENTS */
+  .voylla-filter-sidebar {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 320px !important;
+    max-width: 86vw !important;
+    height: 100vh !important;
+    max-height: 100vh !important;
+    z-index: 15000 !important; /* CRITICAL: Higher than Header (1002), Mobile nav (2000), Floating actions (9999) */
+    background: #ffffff !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch;
+    box-shadow: 6px 0 32px rgba(0, 0, 0, 0.28) !important;
+    transform: translateX(-100%) !important;
+    transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1) !important;
+    padding: 0 0 76px 0 !important;
+    border: none !important;
+    border-radius: 0 8px 8px 0 !important;
+  }
+
+  .voylla-filter-sidebar--open {
+    transform: translateX(0) !important;
+  }
+
+  /* Sticky Header in Mobile Drawer - Fixed at top with clean shadow */
+  .voylla-filter-sidebar__header {
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 30 !important;
+    background: #ffffff !important;
+    padding: 16px 18px !important;
+    margin-bottom: 12px !important;
+    border-bottom: 1px solid #eee6df !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04) !important;
+  }
+
+  /* Fixed Position Close Button on Mobile Drawer */
+  .voylla-filter-close-btn {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 36px !important;
+    height: 36px !important;
+    min-width: 36px !important;
+    min-height: 36px !important;
+    background: #f4eee7 !important;
+    border: 1px solid #dfd4c8 !important;
+    color: #1a1a1a !important;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08) !important;
+  }
+
+  .voylla-filter-close-btn:active {
+    background: #c87b62 !important;
+    color: #ffffff !important;
+    transform: scale(0.92) !important;
+  }
+
+  /* Mobile Sticky Footer Actions */
+  .voylla-mobile-filter-footer {
+    display: flex !important;
+    position: fixed !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    width: 320px !important;
+    max-width: 86vw !important;
+    background: #ffffff !important;
+    border-top: 1px solid #f0ebe5 !important;
+    padding: 12px 16px !important;
+    gap: 10px !important;
+    z-index: 30 !important;
+    box-shadow: 0 -3px 14px rgba(0, 0, 0, 0.09) !important;
+    box-sizing: border-box !important;
+  }
+
+  .voylla-mobile-filter-footer-clear {
+    flex: 1;
+    background: #fbf9f6;
+    border: 1px solid #d5cbc1;
+    color: #444444;
+    padding: 10px 12px;
+    border-radius: 4px;
+    font-family: 'Lato', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .voylla-mobile-filter-footer-clear:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  .voylla-mobile-filter-footer-apply {
+    flex: 2;
+    background: #141414;
+    border: none;
+    color: #ffffff;
+    padding: 10px 14px;
+    border-radius: 4px;
+    font-family: 'Lato', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+  }
+
+  .voylla-mobile-filter-footer-apply:active {
+    background: #c87b62;
+  }
+
+  .voylla-filter-toggle-btn,
+  .voylla-mobile-filter-btn {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 8px;
+    background: #ffffff;
+    border: 1px solid #d8cec3;
+    border-radius: 4px;
+    padding: 7px 12px;
+    font-family: 'Lato', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #2b2b2b;
+    cursor: pointer;
+  }
+
+  .voylla-grid-switcher {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .voylla-women-container {
+    padding: 0 14px;
+  }
+  .voylla-breadcrumb-strip {
+    padding: 8px 0;
+    width: 100%;
+    box-sizing: border-box;
+    overflow: hidden;
+  }
+  .voylla-breadcrumb-strip .voylla-women-container {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+  }
+  .voylla-breadcrumbs {
+    font-size: 0.74rem;
+    gap: 5px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 62%;
+  }
+  .voylla-breadcrumb-count {
+    font-size: 0.70rem;
+    white-space: nowrap;
+  }
+  .voylla-catalog-toolbar {
+    padding: 8px 10px;
+    margin-bottom: 12px;
+    gap: 8px;
+    flex-wrap: nowrap;
+    width: 100%;
+    box-sizing: border-box;
+  }
+  .voylla-toolbar-left {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+  }
+  .voylla-mobile-filter-btn {
+    padding: 6px 10px;
+    font-size: 0.76rem;
+    gap: 5px;
+    flex-shrink: 0;
+  }
+  .voylla-results-count {
+    font-size: 0.72rem;
+    line-height: 1.2;
+    white-space: normal;
+  }
+  .voylla-toolbar-right {
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .voylla-sort-box {
+    position: relative;
+  }
+  .voylla-sort-trigger {
+    padding: 6px 10px;
+    font-size: 0.76rem;
+    gap: 5px;
+  }
+  .voylla-sort-label {
+    font-size: 0.74rem;
+  }
+  .voylla-sort-current-val {
+    font-size: 0.76rem;
+  }
+  .voylla-sort-dropdown-menu {
+    right: 0;
+    left: auto;
+    min-width: 160px;
+    max-width: calc(100vw - 28px);
+  }
+  .voylla-women-hero {
+    height: 190px;
+  }
+  .voylla-women-hero__title {
+    font-size: 1.8rem;
+  }
+  .voylla-products-grid--cols-4,
+  .voylla-products-grid--cols-3 {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+  .voylla-grid-card__info {
+    padding: 10px;
+  }
+  .voylla-grid-card__title {
+    font-size: 0.78rem;
+    min-height: 32px;
+  }
+  .voylla-grid-card__current-price {
+    font-size: 0.95rem;
+  }
+  .voylla-grid-card__btn {
+    padding: 9px 8px;
+    font-size: 0.72rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .voylla-women-container {
+    padding: 0 10px;
+  }
+  .voylla-catalog-toolbar {
+    padding: 7px 8px;
+    gap: 6px;
+  }
+  .voylla-mobile-filter-btn {
+    padding: 5px 8px;
+    font-size: 0.72rem;
+  }
+  .voylla-results-count {
+    font-size: 0.68rem;
+  }
+  .voylla-sort-trigger {
+    padding: 5px 8px;
+    font-size: 0.72rem;
+    gap: 4px;
+  }
+  .voylla-sort-label {
+    display: none;
+  }
+  .voylla-sort-dropdown-menu {
+    min-width: 150px;
+    right: 0;
+    left: auto;
+  }
+  .voylla-sort-dropdown-item {
+    padding: 7px 12px;
+    font-size: 0.76rem;
+  }
+  .voylla-women-hero {
+    height: 150px;
+  }
+  .voylla-women-hero__title {
+    font-size: 1.45rem;
+  }
+  .voylla-women-hero__desc {
+    font-size: 0.78rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .voylla-products-grid--cols-4,
+  .voylla-products-grid--cols-3 {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+  .voylla-grid-card__info {
+    padding: 8px 6px;
+  }
+  .voylla-grid-card__title {
+    font-size: 0.72rem;
+    min-height: 28px;
+  }
+  .voylla-grid-card__current-price {
+    font-size: 0.88rem;
+  }
+  .voylla-grid-card__btn {
+    padding: 8px 6px;
+    font-size: 0.68rem;
+  }
+  .voylla-subcat-track {
+    gap: 8px;
+  }
+  .voylla-subcat-pill {
+    padding: 5px 12px;
+    font-size: 0.72rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .voylla-women-container {
+    padding: 0 6px;
+  }
+  .voylla-catalog-toolbar {
+    padding: 5px 6px;
+    gap: 4px;
+  }
+  .voylla-sort-trigger {
+    padding: 4px 6px;
+    font-size: 0.70rem;
+  }
+  .voylla-sort-dropdown-menu {
+    min-width: 140px;
+    right: 0;
+    left: auto;
+  }
+  .voylla-sort-dropdown-item {
+    padding: 6px 10px;
+    font-size: 0.72rem;
+  }
+  .voylla-results-count {
+    font-size: 0.65rem;
+  }
+  .voylla-products-grid--cols-4,
+  .voylla-products-grid--cols-3 {
+    gap: 6px;
+  }
+  .voylla-grid-card__info {
+    padding: 6px 4px;
+  }
+  .voylla-grid-card__title {
+    font-size: 0.68rem;
+  }
+  .voylla-grid-card__btn {
+    padding: 7px 4px;
+    font-size: 0.64rem;
+  }
+}

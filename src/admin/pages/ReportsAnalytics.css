@@ -1,0 +1,141 @@
+/* Reports & Analytics Styles - Luxury Light Theme */
+.reports-analytics-page .admin-table {
+  min-width: 950px;
+}
+
+.reports-kpi-summary-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.report-strip-col {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.strip-label {
+  font-size: 0.74rem;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 6px;
+  font-weight: 700;
+}
+
+.strip-val {
+  font-size: 1.55rem;
+  color: #0f172a;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-weight: 700;
+}
+
+.strip-sub {
+  font-size: 0.72rem;
+  color: #94a3b8;
+  margin-top: 4px;
+}
+
+.reports-charts-grid {
+  display: grid;
+  grid-template-columns: 2fr 1.3fr;
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+@media (max-width: 1100px) {
+  .reports-charts-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.rank-num {
+  color: #c87b62;
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.revenue-bold {
+  color: #0f172a;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.share-cell {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.share-track {
+  flex: 1;
+  height: 6px;
+  background: #f1f5f9;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.share-bar {
+  height: 100%;
+  background: #c87b62;
+  border-radius: 999px;
+}
+
+.share-tag {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #c87b62;
+  background: #fff7ed;
+  border: 1px solid #fed7aa;
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+.strategy-text {
+  font-size: 0.78rem;
+  color: #64748b;
+}
+
+.tier-badge {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 6px;
+}
+
+.tier-vip {
+  background: #fff7ed;
+  color: #c87b62;
+  border: 1px solid #fed7aa;
+}
+
+.tier-regular {
+  background: #f1f5f9;
+  color: #475569;
+  border: 1px solid #e2e8f0;
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #printableReportSection,
+  #printableReportSection * {
+    visibility: visible;
+  }
+  #printableReportSection {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    color: #000;
+    background: #fff;
+  }
+}

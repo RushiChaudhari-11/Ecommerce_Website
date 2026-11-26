@@ -1,0 +1,200 @@
+/* ========== VOYLLA SHOP BY STYLE SECTION ========== */
+.shop-by-style-section {
+  padding: 56px 0 64px;
+  background-color: #ffffff;
+  width: 100%;
+  position: relative;
+}
+
+.shop-by-style-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 28px;
+}
+
+/* Flanked Section Title */
+.shop-by-style__heading-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  margin-bottom: 40px;
+}
+
+.shop-by-style__hairline {
+  flex: 1;
+  max-width: 420px;
+  height: 1px;
+  background-color: #e2dcd7;
+}
+
+.shop-by-style__title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: #3b281f;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin: 0;
+  white-space: nowrap;
+}
+
+/* 4-Column Grid */
+.shop-by-style__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+/* Style Card */
+.style-card {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  background: #ffffff;
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+  border: 1px solid #f0e9e4;
+  transition: transform 0.35s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.35s ease;
+  position: relative;
+  cursor: pointer;
+}
+
+.style-card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.14);
+}
+
+/* Visual Container */
+.style-card__img-box {
+  width: 100%;
+  aspect-ratio: 1 / 0.95;
+  background-color: #f7f3ee;
+  overflow: hidden;
+  position: relative;
+}
+
+.style-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+  image-rendering: -webkit-optimize-contrast;
+}
+
+.style-card:hover .style-card__img {
+  transform: scale(1.07);
+}
+
+/* Bottom Themed Color Banner */
+.style-card__banner {
+  padding: 18px 22px 20px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  transition: background-color 0.3s ease;
+}
+
+/* Floating Golden Sparkles */
+.style-card__sparkles {
+  position: absolute;
+  top: 14px;
+  right: 18px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.95rem;
+  line-height: 1;
+  opacity: 0.85;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.style-card__sparkle-sm {
+  font-size: 0.65rem;
+}
+
+.style-card:hover .style-card__sparkles {
+  transform: scale(1.15) rotate(5deg);
+  opacity: 1;
+}
+
+/* Style Title */
+.style-card__title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.45rem;
+  font-weight: 600;
+  color: #ffffff;
+  margin: 0 0 8px 0;
+  line-height: 1.2;
+  letter-spacing: 0.3px;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+/* Explore CTA Link */
+.style-card__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Lato', sans-serif;
+  font-size: 0.88rem;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.85);
+  letter-spacing: 0.5px;
+}
+
+.style-card__arrow {
+  font-size: 0.95rem;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  display: inline-block;
+  color: #ffffff;
+}
+
+.style-card:hover .style-card__arrow {
+  transform: translateX(6px);
+}
+
+.style-card:hover .style-card__cta span:first-child {
+  color: #ffffff;
+}
+
+/* Responsive */
+@media (max-width: 1100px) {
+  .shop-by-style__grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+  .shop-by-style__title {
+    font-size: 1.2rem;
+    letter-spacing: 2px;
+  }
+}
+
+@media (max-width: 680px) {
+  .shop-by-style-section {
+    padding: 38px 0 46px;
+  }
+  .shop-by-style-container {
+    padding: 0 16px;
+  }
+  .shop-by-style__grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    max-width: 420px;
+    margin: 0 auto;
+  }
+  .shop-by-style__hairline {
+    max-width: 60px;
+  }
+  .shop-by-style__title {
+    font-size: 1.05rem;
+    letter-spacing: 1.5px;
+  }
+  .style-card__title {
+    font-size: 1.3rem;
+  }
+}

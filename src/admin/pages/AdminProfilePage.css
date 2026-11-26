@@ -1,0 +1,73 @@
+/* Admin Profile Styles - Luxury Light Theme */
+.profile-layout-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 22px;
+}
+
+@media (max-width: 900px) {
+  .profile-layout-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.profile-hero-badge {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.profile-avatar-giant {
+  font-size: 2.5rem;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: #fff7ed;
+  border: 1px solid #fed7aa;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.profile-hero-badge h3 {
+  font-size: 1.3rem;
+  color: #0f172a;
+  margin: 0 0 4px;
+  font-weight: 700;
+}
+
+.profile-sub-text {
+  font-size: 0.8rem;
+  color: #64748b;
+  margin: 4px 0 0;
+}
+
+.settings-sub-desc {
+  font-size: 0.82rem;
+  color: #64748b;
+  margin: 0 0 16px;
+}
+
+.session-info-box {
+  margin-top: 24px;
+  padding: 16px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+}
+
+.session-info-box h4 {
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  color: #c87b62;
+  margin: 0 0 8px;
+  font-weight: 700;
+}
+
+.session-info-box p {
+  font-size: 0.78rem;
+  color: #334155;
+  margin: 0 0 4px;
+}

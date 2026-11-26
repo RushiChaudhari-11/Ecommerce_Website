@@ -1,0 +1,72 @@
+/* Admin Users & Roles Styles - Luxury Light Theme */
+.admin-users-page .admin-table {
+  min-width: 900px;
+}
+
+.admin-users-page .admin-table th:last-child,
+.admin-users-page .admin-table td:last-child {
+  min-width: 120px;
+  text-align: right;
+  padding-right: 18px;
+}
+
+.role-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.role-summary-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 18px 20px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.role-header {
+  margin-bottom: 8px;
+}
+
+.role-pill {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #c87b62;
+  background: #fff7ed;
+  padding: 3px 10px;
+  border-radius: 9999px;
+  border: 1px solid #fed7aa;
+}
+
+.role-desc {
+  font-size: 0.78rem;
+  color: #475569;
+  line-height: 1.4;
+  margin: 0;
+}
+
+.admin-user-cell {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.admin-avatar-icon {
+  font-size: 1.3rem;
+}
+
+.user-id-sub {
+  font-size: 0.72rem;
+  color: #94a3b8;
+  display: block;
+}
+
+.role-badge-tag {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #0369a1;
+  background: #e0f2fe;
+  padding: 3px 8px;
+  border-radius: 6px;
+}

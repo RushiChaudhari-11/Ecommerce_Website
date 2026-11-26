@@ -1,0 +1,110 @@
+/* Banner Management Styles - Luxury Light Theme */
+.banners-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 20px;
+}
+
+.banner-admin-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+  transition: transform 0.2s, border-color 0.2s;
+}
+
+.banner-admin-card:hover {
+  transform: translateY(-2px);
+  border-color: #cbd5e1;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+}
+
+.banner-img-preview-box {
+  position: relative;
+  height: 180px;
+  background: #f8fafc;
+}
+
+.banner-img-preview-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.banner-order-tag {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid #cbd5e1;
+  color: #0f172a;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 6px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.banner-status-overlay {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+}
+
+.banner-card-body {
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.banner-sub-tag {
+  font-size: 0.72rem;
+  color: #c87b62;
+  text-transform: uppercase;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  margin-bottom: 4px;
+}
+
+.banner-card-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.25rem;
+  color: #0f172a;
+  margin: 0 0 6px;
+  font-weight: 700;
+}
+
+.banner-card-desc {
+  font-size: 0.82rem;
+  color: #64748b;
+  margin: 0 0 16px;
+  flex: 1;
+}
+
+.banner-card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid #f1f5f9;
+  padding-top: 14px;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.banner-cta-pill {
+  font-size: 0.75rem;
+  color: #475569;
+}
+
+.banner-cta-pill strong {
+  color: #c87b62;
+}
+
+.banner-actions-row {
+  display: flex;
+  gap: 8px;
+}

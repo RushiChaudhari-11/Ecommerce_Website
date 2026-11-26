@@ -1,0 +1,73 @@
+/* Category Management Styles - Luxury Light Theme */
+.category-mgmt-page .admin-table {
+  min-width: 950px;
+}
+
+.category-mgmt-page .admin-table th:last-child,
+.category-mgmt-page .admin-table td:last-child {
+  min-width: 140px;
+  text-align: right;
+  padding-right: 18px;
+}
+
+.cat-table-thumb-wrap {
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+}
+
+.cat-table-thumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cat-info strong {
+  font-size: 0.88rem;
+  color: #0f172a;
+}
+
+.cat-desc-muted {
+  font-size: 0.74rem;
+  color: #64748b;
+  margin: 2px 0 0;
+  max-width: 280px;
+}
+
+.slug-code {
+  font-size: 0.76rem;
+  color: #c87b62;
+  background: #fff7ed;
+  padding: 3px 6px;
+  border-radius: 4px;
+  font-family: monospace;
+  border: 1px solid #fed7aa;
+}
+
+.parent-cat-badge {
+  font-size: 0.76rem;
+  color: #334155;
+  font-weight: 500;
+}
+
+.order-pill {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.assigned-count {
+  color: #0284c7;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.status-toggle-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}

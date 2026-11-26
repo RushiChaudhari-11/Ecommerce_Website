@@ -1,0 +1,430 @@
+/* ========== VOYLLA EXPANDED BEST SELLERS CAROUSEL & FILTERS ========== */
+.voylla-bestsellers-section {
+  padding: 56px 0 72px;
+  background-color: #ffffff;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+.voylla-bestsellers-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+/* Section Header */
+.voylla-bestsellers__header {
+  text-align: center;
+  margin-bottom: 34px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+/* Title with subtle flanking hairlines */
+.voylla-bestsellers__title-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  width: 100%;
+  max-width: 600px;
+}
+
+.voylla-bs-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(223, 151, 129, 0.4), transparent);
+}
+
+.voylla-bestsellers__title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: #df9781; /* Authentic Voylla peach/rose-gold */
+  letter-spacing: 3.5px;
+  text-transform: uppercase;
+  margin: 0;
+  white-space: nowrap;
+}
+
+/* Category Filter Pills */
+.voylla-bestsellers__filters {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.voylla-bs-filter-btn {
+  background: transparent;
+  border: 1px solid #e8e2dc;
+  color: #666666;
+  font-family: 'Lato', sans-serif;
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 1.2px;
+  padding: 7px 18px;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  text-transform: uppercase;
+}
+
+.voylla-bs-filter-btn:hover {
+  border-color: #df9781;
+  color: #df9781;
+}
+
+.voylla-bs-filter-btn--active {
+  background-color: #df9781;
+  border-color: #df9781;
+  color: #ffffff;
+  box-shadow: 0 3px 10px rgba(223, 151, 129, 0.35);
+}
+
+/* Carousel Container */
+.voylla-bestsellers__carousel-wrap {
+  position: relative;
+  width: 100%;
+}
+
+/* Horizontal Scroll / Carousel Track */
+.voylla-bestsellers__grid {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  gap: 22px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  padding: 8px 4px 14px;
+  width: 100%;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.voylla-bestsellers__grid::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+/* Product Card */
+.voylla-product-card {
+  flex: 0 0 calc((100% - 66px) / 4); /* Exactly 4 cards in view on desktop */
+  min-width: 250px;
+  max-width: 320px;
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  border-radius: 3px;
+  transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.voylla-product-card:hover {
+  transform: translateY(-4px);
+}
+
+/* Product Image Box */
+.voylla-product-card__img-box {
+  width: 100%;
+  aspect-ratio: 1 / 1.06;
+  background-color: #f6f2ec;
+  position: relative;
+  overflow: hidden;
+  border-radius: 2px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+}
+
+.voylla-product-card__img-link {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.voylla-product-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+  image-rendering: -webkit-optimize-contrast;
+}
+
+.voylla-product-card:hover .voylla-product-card__img {
+  transform: scale(1.06);
+}
+
+/* Discount Badge (-40%) */
+.voylla-product-card__discount {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background-color: #e5a494; /* Delicate peach tone matching Voylla screenshot */
+  color: #3d1b14;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 2px;
+  letter-spacing: 0.5px;
+  z-index: 5;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+/* Wishlist Heart Button */
+.voylla-product-card__wishlist {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(4px);
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 5;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.voylla-product-card__wishlist:hover {
+  transform: scale(1.15);
+  background: #ffffff;
+}
+
+.voylla-product-card__wishlist--active svg {
+  fill: #c87b62;
+  stroke: #c87b62;
+}
+
+/* Product Info Area */
+.voylla-product-card__info {
+  padding: 16px 4px 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/* Product Name */
+.voylla-product-card__name {
+  font-family: 'Lato', -apple-system, sans-serif;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: #2b2b2b;
+  text-decoration: none;
+  margin-bottom: 8px;
+  line-height: 1.35;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  max-width: 95%;
+  transition: color 0.2s ease;
+}
+
+.voylla-product-card__name:hover {
+  color: #c87b62;
+}
+
+/* Pricing Row */
+.voylla-product-card__pricing {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.voylla-product-card__original-price {
+  font-family: 'Lato', sans-serif;
+  font-size: 0.85rem;
+  color: #8c8c8c;
+  text-decoration: line-through;
+  font-weight: 400;
+}
+
+.voylla-product-card__current-price {
+  font-family: 'Lato', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #1a1a1a;
+}
+
+/* CTA Button: ADD TO CART / SELECT OPTIONS */
+.voylla-product-card__btn {
+  width: 100%;
+  background-color: #df9781; /* Voylla Salmon/Peach button */
+  color: #ffffff;
+  font-family: 'Lato', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  border: none;
+  border-radius: 2px;
+  padding: 13px 16px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  box-shadow: 0 2px 8px rgba(223, 151, 129, 0.3);
+}
+
+.voylla-product-card__btn:hover {
+  background-color: #c87b62;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(200, 123, 98, 0.45);
+}
+
+.voylla-product-card__btn--added {
+  background-color: #27ae60;
+  box-shadow: 0 4px 12px rgba(39, 174, 96, 0.4);
+}
+
+/* Carousel Navigation Arrows */
+.voylla-bs-arrow {
+  position: absolute;
+  top: 36%;
+  transform: translateY(-50%);
+  width: 42px;
+  height: 50px;
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+  transition: all 0.25s ease;
+  z-index: 10;
+  padding: 0;
+}
+
+.voylla-bs-arrow:hover {
+  background: #fdfdfd;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
+  transform: translateY(-50%) scale(1.06);
+}
+
+.voylla-bs-arrow--prev {
+  left: -20px;
+}
+
+.voylla-bs-arrow--next {
+  right: -20px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1200px) {
+  .voylla-product-card {
+    flex: 0 0 calc((100% - 44px) / 3);
+    min-width: 230px;
+  }
+  .voylla-bs-arrow--prev {
+    left: -12px;
+  }
+  .voylla-bs-arrow--next {
+    right: -12px;
+  }
+}
+
+@media (max-width: 900px) {
+  .voylla-product-card {
+    flex: 0 0 calc((100% - 22px) / 2);
+    min-width: 210px;
+  }
+  .voylla-bs-arrow {
+    display: none;
+  }
+}
+
+@media (max-width: 580px) {
+  .voylla-bestsellers-section {
+    padding: 38px 0 48px;
+  }
+  .voylla-bestsellers-container {
+    padding: 0 16px;
+  }
+  .voylla-bestsellers__grid {
+    gap: 14px;
+  }
+  .voylla-product-card {
+    flex: 0 0 170px;
+    min-width: 165px;
+  }
+  .voylla-product-card__name {
+    font-size: 0.8rem;
+  }
+  .voylla-product-card__current-price {
+    font-size: 0.95rem;
+  }
+  .voylla-product-card__btn {
+    padding: 10px 8px;
+    font-size: 0.72rem;
+  }
+  .voylla-bs-filter-btn {
+    padding: 5px 12px;
+    font-size: 0.7rem;
+  }
+}
+
+@media (max-width: 440px) {
+  .voylla-bestsellers-section {
+    padding: 28px 0 38px;
+  }
+  .voylla-bestsellers-container {
+    padding: 0 12px;
+  }
+  .voylla-bestsellers__title {
+    font-size: 1.25rem;
+    letter-spacing: 2px;
+  }
+  .voylla-bestsellers__grid {
+    gap: 10px;
+    padding: 6px 2px 12px;
+    scroll-snap-type: x mandatory;
+  }
+  .voylla-product-card {
+    flex: 0 0 148px;
+    min-width: 142px;
+    scroll-snap-align: start;
+  }
+  .voylla-product-card__name {
+    font-size: 0.76rem;
+    min-height: 32px;
+  }
+  .voylla-product-card__btn {
+    padding: 8px 6px;
+    font-size: 0.68rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .voylla-bestsellers-container {
+    padding: 0 8px;
+  }
+  .voylla-bestsellers__grid {
+    gap: 8px;
+  }
+  .voylla-product-card {
+    flex: 0 0 138px;
+    min-width: 132px;
+  }
+  .voylla-product-card__name {
+    font-size: 0.72rem;
+  }
+  .voylla-product-card__btn {
+    padding: 7px 4px;
+    font-size: 0.65rem;
+  }
+}

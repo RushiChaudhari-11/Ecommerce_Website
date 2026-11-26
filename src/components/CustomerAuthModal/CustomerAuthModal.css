@@ -1,0 +1,332 @@
+/* Customer Authentication Modal Styling */
+.voylla-auth-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 999999;
+  background-color: rgba(18, 14, 12, 0.65);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  animation: voyllaFadeIn 0.25s ease-out;
+}
+
+.voylla-auth-modal {
+  position: relative;
+  background: #ffffff;
+  width: 100%;
+  max-width: 440px;
+  border-radius: 12px;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.2);
+  padding: 2.2rem;
+  box-sizing: border-box;
+  animation: voyllaScaleUp 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+@keyframes voyllaFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes voyllaScaleUp {
+  from {
+    transform: scale(0.94) translateY(12px);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+  }
+}
+
+.voylla-auth-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  background: transparent;
+  border: none;
+  font-size: 1.1rem;
+  color: #777;
+  cursor: pointer;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.voylla-auth-close:hover {
+  background: #f3f3f3;
+  color: #111;
+}
+
+.voylla-auth-header {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.voylla-auth-badge {
+  display: inline-block;
+  background: #fbf5ee;
+  color: #a46d29;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 20px;
+  border: 1px solid rgba(164, 109, 41, 0.25);
+  margin-bottom: 0.5rem;
+}
+
+.voylla-auth-brand {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.55rem;
+  color: #1a1a1a;
+  margin: 0 0 0.4rem 0;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.voylla-auth-sub {
+  font-size: 0.85rem;
+  color: #666;
+  margin: 0;
+  line-height: 1.45;
+}
+
+.voylla-auth-tabs {
+  display: flex;
+  border-bottom: 2px solid #f0edea;
+  margin-bottom: 1.5rem;
+}
+
+.voylla-tab-btn {
+  flex: 1;
+  background: transparent;
+  border: none;
+  padding: 0.75rem 0.5rem;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #777;
+  cursor: pointer;
+  position: relative;
+  transition: all 0.2s;
+}
+
+.voylla-tab-btn.active {
+  color: #92531a;
+}
+
+.voylla-tab-btn.active::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: #92531a;
+}
+
+.voylla-auth-alert {
+  padding: 10px 14px;
+  border-radius: 6px;
+  font-size: 0.82rem;
+  line-height: 1.4;
+  margin-bottom: 1.1rem;
+}
+
+.voylla-auth-alert--error {
+  background: #fdf2f2;
+  color: #c53030;
+  border: 1px solid #fbd5d5;
+}
+
+.voylla-auth-alert--info {
+  background: #f0fdf4;
+  color: #15803d;
+  border: 1px solid #bbf7d0;
+}
+
+.voylla-auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.voylla-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.voylla-form-group label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #333;
+  letter-spacing: 0.02em;
+}
+
+.voylla-label-flex {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.voylla-forgot-link {
+  background: none;
+  border: none;
+  color: #92531a;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0;
+}
+
+.voylla-forgot-link:hover {
+  text-decoration: underline;
+}
+
+.voylla-forgot-desc {
+  font-size: 0.85rem;
+  color: #555;
+  line-height: 1.45;
+  margin: 0;
+}
+
+.voylla-input {
+  width: 100%;
+  padding: 0.75rem 0.9rem;
+  font-size: 0.9rem;
+  border: 1.5px solid #e2ddd8;
+  border-radius: 7px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  box-sizing: border-box;
+}
+
+.voylla-input:focus {
+  border-color: #92531a;
+  box-shadow: 0 0 0 3px rgba(146, 83, 26, 0.12);
+}
+
+.voylla-auth-btn {
+  width: 100%;
+  padding: 0.85rem;
+  font-size: 0.92rem;
+  font-weight: 600;
+  border-radius: 7px;
+  cursor: pointer;
+  border: none;
+  transition: all 0.2s;
+  letter-spacing: 0.02em;
+}
+
+.voylla-auth-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.voylla-auth-btn--primary {
+  background: #1b1b1b;
+  color: #ffffff;
+}
+
+.voylla-auth-btn--primary:hover:not(:disabled) {
+  background: #333333;
+}
+
+.voylla-auth-btn--ghost {
+  background: transparent;
+  color: #666;
+  border: 1px solid #ddd;
+  margin-top: 0.5rem;
+}
+
+.voylla-auth-btn--ghost:hover {
+  background: #f7f7f7;
+  color: #222;
+}
+
+.voylla-auth-btn--danger {
+  background: #fee2e2;
+  color: #b91c1c;
+  margin-top: 1.5rem;
+}
+
+.voylla-auth-btn--danger:hover {
+  background: #fecaca;
+}
+
+/* Logged-In User Profile Card */
+.voylla-auth-logged-in {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 1rem 0;
+}
+
+.voylla-auth-avatar {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #d4af37, #92531a);
+  color: #fff;
+  font-size: 1.8rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1rem;
+  box-shadow: 0 4px 12px rgba(146, 83, 26, 0.25);
+}
+
+.voylla-auth-avatar img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.voylla-auth-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.4rem;
+  color: #1a1a1a;
+  margin: 0 0 0.25rem 0;
+}
+
+.voylla-auth-details-box {
+  width: 100%;
+  background: #faf8f5;
+  border: 1px solid #eee8df;
+  border-radius: 8px;
+  padding: 1rem;
+  margin-top: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  text-align: left;
+  box-sizing: border-box;
+}
+
+.voylla-auth-stat {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.voylla-stat-label {
+  font-size: 0.8rem;
+  color: #666;
+}
+
+.voylla-stat-value {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #222;
+}

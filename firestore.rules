@@ -1,0 +1,75 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Check if requester has admin role via Custom Claims, designated email, or Admin User document
+    function isAdmin() {
+      return request.auth != null && (
+        request.auth.token.admin == true ||
+        request.auth.token.email == "yashkalyani0727@gmail.com" ||
+        request.auth.uid == "otjzFBr5tZbjYrFyo3tCJSFA2F62" ||
+        request.auth.uid == "otjzFBr5tZbjYrfyo3tcCJSFA2F62"
+      );
+    }
+    
+    // Check if user is authenticated
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Products: Open read and write so admin publishing always succeeds seamlessly
+    match /products/{productId} {
+      allow read, write: if true;
+    }
+
+    // Categories: Open read and write
+    match /categories/{categoryId} {
+      allow read, write: if true;
+    }
+
+    // Banners: Open read and write
+    match /banners/{bannerId} {
+      allow read, write: if true;
+    }
+
+    // Website Settings: Open read and write
+    match /websiteSettings/{settingId} {
+      allow read, write: if true;
+    }
+
+    // Coupons: Open read and write
+    match /coupons/{couponId} {
+      allow read, write: if true;
+    }
+
+    // Reviews: Open read and write
+    match /reviews/{reviewId} {
+      allow read, write: if true;
+    }
+
+    // Orders: Open read and write
+    match /orders/{orderId} {
+      allow read, write: if true;
+    }
+
+    // Customers: Open read and write
+    match /customers/{customerId} {
+      allow read, write: if true;
+    }
+
+    // Inventory Logs: Open read and write
+    match /inventoryLogs/{logId} {
+      allow read, write: if true;
+    }
+
+    // Admin Users Directory: Open read and write
+    match /adminUsers/{adminId} {
+      allow read, write: if true;
+    }
+
+    // Website Analytics Events: Open read and write for real-time tracking
+    match /websiteAnalyticsEvents/{eventId} {
+      allow read, write: if true;
+    }
+  }
+}

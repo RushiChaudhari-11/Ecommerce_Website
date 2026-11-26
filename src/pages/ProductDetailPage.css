@@ -1,0 +1,1532 @@
+/* ========== VOYLLA PRODUCT DETAIL PAGE (PDP) STYLING ========== */
+.voylla-pdp-page {
+  background-color: #ffffff;
+  color: #2b2b2b;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+  box-sizing: border-box;
+}
+
+.voylla-pdp-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 32px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Breadcrumbs */
+.voylla-pdp-page .voylla-breadcrumb-strip {
+  background-color: #fbf9f6;
+  border-bottom: 1px solid #f0eae4;
+  padding: 12px 0;
+}
+
+.voylla-pdp-page .voylla-breadcrumbs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Lato', sans-serif;
+  font-size: 0.82rem;
+  flex-wrap: wrap;
+}
+
+.voylla-pdp-page .voylla-breadcrumb-link {
+  background: none;
+  border: none;
+  padding: 0;
+  color: #777777;
+  cursor: pointer;
+  font-size: inherit;
+  font-family: inherit;
+  transition: color 0.2s ease;
+}
+
+.voylla-pdp-page .voylla-breadcrumb-link:hover {
+  color: #c87b62;
+}
+
+.voylla-pdp-page .voylla-breadcrumb-sep {
+  color: #bbb;
+  font-size: 0.75rem;
+}
+
+.voylla-pdp-page .voylla-breadcrumb-current {
+  color: #222222;
+  font-weight: 600;
+  max-width: 320px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Main Grid Layout */
+.voylla-pdp-main {
+  flex: 1;
+  padding: 40px 0 60px;
+}
+
+.voylla-pdp-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 56px;
+  align-items: start;
+}
+
+/* ================= LEFT SIDE: MEDIA GALLERY ================= */
+.voylla-pdp-gallery {
+  position: sticky;
+  top: 100px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.voylla-pdp-main-img-box {
+  width: 100%;
+  aspect-ratio: 1 / 1.08;
+  background-color: #f8f5f0;
+  border: 1px solid #efeae4;
+  border-radius: 4px;
+  position: relative;
+  overflow: hidden;
+  cursor: crosshair;
+}
+
+.voylla-pdp-main-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+/* Hover Zoom Lens Layer */
+.voylla-pdp-zoom-lens {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-repeat: no-repeat;
+  background-size: 250%;
+  border-radius: 4px;
+  box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.15);
+  z-index: 5;
+}
+
+.voylla-pdp-tag-discount {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  background-color: #df9781;
+  color: #ffffff;
+  font-family: 'Lato', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 2px;
+  z-index: 6;
+  letter-spacing: 0.5px;
+}
+
+.voylla-pdp-wishlist-btn {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.94);
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 6;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.voylla-pdp-wishlist-btn:hover {
+  transform: scale(1.15);
+  background: #ffffff;
+}
+
+.voylla-pdp-wishlist-btn--active svg {
+  fill: #c87b62;
+  stroke: #c87b62;
+}
+
+/* Thumbnails Strip */
+.voylla-pdp-thumbnails {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  padding: 4px 0;
+}
+
+.voylla-pdp-thumb-btn {
+  width: 78px;
+  height: 82px;
+  background-color: #f7f3ed;
+  border: 1.5px solid #e5ded5;
+  border-radius: 3px;
+  padding: 0;
+  cursor: pointer;
+  overflow: hidden;
+  flex-shrink: 0;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.voylla-pdp-thumb-btn:hover {
+  border-color: #df9781;
+  transform: translateY(-2px);
+}
+
+.voylla-pdp-thumb-btn--active {
+  border-color: #df9781;
+  box-shadow: 0 0 0 1px #df9781;
+}
+
+.voylla-pdp-thumb-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Micro Craftsmanship Badges below Gallery */
+.voylla-pdp-craft-badges {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  background-color: #fcfaf7;
+  border: 1px solid #f2ede7;
+  border-radius: 4px;
+}
+
+.voylla-pdp-craft-badge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: 'Lato', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #4a382c;
+}
+
+.voylla-pdp-craft-icon {
+  color: #df9781;
+  font-size: 0.9rem;
+}
+
+/* ================= RIGHT SIDE: PRODUCT INFO ================= */
+.voylla-pdp-info-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.voylla-pdp-category-tag {
+  font-family: 'Lato', sans-serif;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #c87b62;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.voylla-pdp-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.95rem;
+  font-weight: 600;
+  color: #1f1f1f;
+  line-height: 1.3;
+  margin: 0 0 10px 0;
+}
+
+/* Meta: SKU & Stock */
+.voylla-pdp-meta-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 12px;
+  font-family: 'Lato', sans-serif;
+  font-size: 0.82rem;
+}
+
+.voylla-pdp-sku {
+  color: #888888;
+}
+
+.voylla-pdp-stock-badge {
+  color: #27ae60;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.voylla-pdp-stock-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: #27ae60;
+}
+
+/* Rating Row */
+.voylla-pdp-rating-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.voylla-pdp-stars {
+  display: flex;
+  gap: 2px;
+  font-size: 0.95rem;
+}
+
+.voylla-star-gold {
+  color: #f59e0b;
+}
+
+.voylla-pdp-rating-score {
+  font-family: 'Lato', sans-serif;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #222222;
+}
+
+.voylla-pdp-reviews-count {
+  font-family: 'Lato', sans-serif;
+  font-size: 0.82rem;
+  color: #777777;
+}
+
+/* Pricing Box */
+.voylla-pdp-price-box {
+  background-color: #fcf9f5;
+  border: 1px solid #f2eae2;
+  border-radius: 4px;
+  padding: 16px 20px;
+  margin-bottom: 18px;
+}
+
+.voylla-pdp-price-main {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 4px;
+}
+
+.voylla-pdp-price-current {
+  font-family: 'Lato', sans-serif;
+  font-size: 1.85rem;
+  font-weight: 700;
+  color: #1a1a1a;
+}
+
+.voylla-pdp-price-original {
+  font-family: 'Lato', sans-serif;
+  font-size: 1.15rem;
+  color: #888888;
+  text-decoration: line-through;
+}
+
+.voylla-pdp-discount-pill {
+  background-color: #df9781;
+  color: #ffffff;
+  font-family: 'Lato', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 3px;
+  letter-spacing: 0.5px;
+}
+
+.voylla-pdp-tax-note {
+  font-family: 'Lato', sans-serif;
+  font-size: 0.76rem;
+  color: #777777;
+  margin: 0;
+}
+
+/* Offers Box */
+.voylla-pdp-offers-box {
+  background-color: #fff9f4;
+  border: 1px dashed #e8beaf;
+  border-radius: 4px;
+  padding: 12px 16px;
+  margin-bottom: 22px;
+}
+
+.voylla-pdp-offer-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.voylla-pdp-offer-tag {
+  background-color: #c87b62;
+  color: #ffffff;
+  font-family: 'Lato', sans-serif;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  padding: 2px 6px;
+  border-radius: 2px;
+}
+
+.voylla-pdp-offer-item p {
+  font-family: 'Lato', sans-serif;
+  font-size: 0.84rem;
+  color: #444444;
+  margin: 0;
+}
+
+/* Variant Selector (Finish / Size) */
+.voylla-pdp-variants-wrap {
+  margin-bottom: 24px;
+}
+
+.voylla-pdp-variant-label-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  font-family: 'Lato', sans-serif;
+  font-size: 0.88rem;
+}
+
+.voylla-pdp-variant-label {
+  font-weight: 700;
+  color: #333333;
+}
+
+.voylla-pdp-variant-selected {
+  color: #c87b62;
+  font-weight: 600;
+}
+
+.voylla-pdp-variant-options {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.voylla-pdp-variant-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  background-color: #ffffff;
+  border: 1.5px solid #ddd;
+  border-radius: 4px;
+  cursor: pointer;
+  font-family: 'Lato', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #444444;
+  transition: all 0.2s ease;
+}
+
+.voylla-pdp-variant-btn:hover {
+  border-color: #df9781;
+}
+
+.voylla-pdp-variant-btn--active {
+  border-color: #df9781;
+  background-color: #fff6f3;
+  color: #c87b62;
+  box-shadow: 0 0 0 1px #df9781;
+}
+
+.voylla-pdp-variant-color-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  display: inline-block;
+}
+
+/* Quantity & Buttons Row */
+.voylla-pdp-actions-wrap {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 28px;
+}
+
+.voylla-pdp-actions-row-top {
+  display: contents;
+}
+
+.voylla-pdp-mobile-sticky-bar {
+  display: none;
+}
+
+.voylla-pdp-qty-control {
+  display: flex;
+  align-items: center;
+  border: 1.5px solid #dcd7d0;
+  border-radius: 3px;
+  background: #ffffff;
+  height: 48px;
+}
+
+.voylla-pdp-qty-control button {
+  width: 38px;
+  height: 100%;
+  background: none;
+  border: none;
+  font-size: 1.15rem;
+  color: #444;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.voylla-pdp-qty-control button:hover {
+  background-color: #f7f3ee;
+}
+
+.voylla-pdp-qty-control span {
+  width: 36px;
+  text-align: center;
+  font-family: 'Lato', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #222;
+}
+
+/* Add to Cart */
+.voylla-pdp-btn-cart {
+  flex: 1;
+  height: 48px;
+  background-color: #df9781;
+  color: #ffffff;
+  font-family: 'Lato', sans-serif;
+  font-size: 0.86rem;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  border: none;
+  border-radius: 3px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  box-shadow: 0 3px 10px rgba(223, 151, 129, 0.35);
+}
+
+.voylla-pdp-btn-cart:hover {
+  background-color: #c87b62;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(200, 123, 98, 0.45);
+}
+
+.voylla-pdp-btn-cart--added {
+  background-color: #27ae60;
+  box-shadow: 0 4px 12px rgba(39, 174, 96, 0.4);
+}
+
+/* Buy Now */
+.voylla-pdp-btn-buy {
+  flex: 1;
+  height: 48px;
+  background-color: #1a1a1a;
+  color: #ffffff;
+  font-family: 'Lato', sans-serif;
+  font-size: 0.86rem;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  border: none;
+  border-radius: 3px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+}
+
+.voylla-pdp-btn-buy:hover {
+  background-color: #333333;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+}
+
+/* Pincode & Delivery Checker Card */
+.voylla-pdp-pincode-card {
+  background-color: #fbf9f6;
+  border: 1px solid #f0ebe4;
+  border-radius: 4px;
+  padding: 18px 20px;
+  margin-bottom: 28px;
+}
+
+.voylla-pdp-pincode-title {
+  display: block;
+  font-family: 'Lato', sans-serif;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #333333;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 10px;
+}
+
+.voylla-pdp-pincode-form {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.voylla-pdp-pincode-input {
+  flex: 1;
+  height: 40px;
+  padding: 0 14px;
+  border: 1px solid #d5cdc3;
+  border-radius: 3px;
+  font-family: 'Lato', sans-serif;
+  font-size: 0.86rem;
+  outline: none;
+}
+
+.voylla-pdp-pincode-input:focus {
+  border-color: #df9781;
+}
+
+.voylla-pdp-pincode-btn {
+  padding: 0 22px;
+  background-color: #2b2b2b;
+  color: #ffffff;
+  border: none;
+  border-radius: 3px;
+  font-family: 'Lato', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.voylla-pdp-pincode-btn:hover {
+  background-color: #df9781;
+}
+
+.voylla-pdp-delivery-date {
+  font-family: 'Lato', sans-serif;
+  font-size: 0.85rem;
+  color: #27ae60;
+  margin: 0 0 8px 0;
+}
+
+.voylla-pdp-perks-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-family: 'Lato', sans-serif;
+  font-size: 0.8rem;
+  color: #666666;
+}
+
+.voylla-pdp-perks-list li::before {
+  content: '✓ ';
+  color: #df9781;
+  font-weight: 700;
+}
+
+.voylla-pdp-pincode-error {
+  color: #e74c3c;
+  font-family: 'Lato', sans-serif;
+  font-size: 0.8rem;
+  margin: 0;
+}
+
+/* Tabs: Description, Specs, Care */
+.voylla-pdp-tabs {
+  border-top: 1px solid #efeae4;
+  padding-top: 20px;
+}
+
+.voylla-pdp-tabs-nav {
+  display: flex;
+  gap: 12px;
+  border-bottom: 1px solid #e8e2dc;
+  margin-bottom: 18px;
+}
+
+.voylla-pdp-tab-btn {
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  padding: 8px 16px 10px;
+  font-family: 'Lato', sans-serif;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: #666666;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.voylla-pdp-tab-btn:hover {
+  color: #df9781;
+}
+
+.voylla-pdp-tab-btn--active {
+  color: #df9781;
+  border-bottom-color: #df9781;
+  font-weight: 700;
+}
+
+.voylla-pdp-tab-content {
+  font-family: 'Lato', sans-serif;
+  font-size: 0.86rem;
+  color: #555555;
+  line-height: 1.6;
+}
+
+.voylla-pdp-specs-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.voylla-pdp-specs-table tr {
+  border-bottom: 1px solid #f6f2ec;
+}
+
+.voylla-pdp-spec-label {
+  padding: 8px 0;
+  width: 40%;
+  color: #777777;
+  font-weight: 600;
+}
+
+.voylla-pdp-spec-value {
+  padding: 8px 0;
+  color: #222222;
+}
+
+.voylla-pdp-care-list {
+  padding-left: 20px;
+  margin: 0;
+}
+
+.voylla-pdp-care-list li {
+  margin-bottom: 8px;
+}
+
+/* ================= YOU MAY ALSO LIKE / OTHER PRODUCTS ================= */
+.voylla-pdp-related-section {
+  padding: 56px 0 36px;
+  border-top: 1px solid #f0eae4;
+  margin-top: 48px;
+}
+
+.voylla-pdp-related-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  margin: 0 auto 36px;
+  max-width: 700px;
+}
+
+.voylla-related-line {
+  flex: 1;
+  height: 1px;
+  background: #e8e2dc;
+}
+
+.voylla-pdp-related-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.55rem;
+  font-weight: 600;
+  color: #df9781;
+  letter-spacing: 3.5px;
+  text-transform: uppercase;
+  margin: 0;
+  white-space: nowrap;
+}
+
+.voylla-pdp-related-carousel-wrap {
+  position: relative;
+  width: 100%;
+}
+
+.voylla-pdp-related-track {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  padding: 8px 4px 16px;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.voylla-pdp-related-track::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+/* Related Product Card */
+.voylla-pdp-rel-card {
+  flex: 0 0 calc((100% - 60px) / 4);
+  min-width: 240px;
+  max-width: 300px;
+  background: #ffffff;
+  border: 1px solid #f2ede7;
+  border-radius: 3px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.3s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.voylla-pdp-rel-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+.voylla-pdp-rel-img-box {
+  width: 100%;
+  aspect-ratio: 1 / 1.06;
+  background-color: #f7f3ed;
+  position: relative;
+  overflow: hidden;
+}
+
+.voylla-pdp-rel-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+  display: block;
+}
+
+.voylla-pdp-rel-card:hover .voylla-pdp-rel-img {
+  transform: scale(1.06);
+}
+
+.voylla-pdp-rel-discount {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background-color: #df9781;
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 2px;
+}
+
+.voylla-pdp-rel-info {
+  padding: 14px 14px 16px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.voylla-pdp-rel-name {
+  font-family: 'Lato', sans-serif;
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: #2b2b2b;
+  margin: 0 0 8px 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 36px;
+}
+
+.voylla-pdp-rel-pricing {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 12px;
+  margin-top: auto;
+}
+
+.voylla-pdp-rel-mrp {
+  font-family: 'Lato', sans-serif;
+  font-size: 0.82rem;
+  color: #8c8c8c;
+  text-decoration: line-through;
+}
+
+.voylla-pdp-rel-price {
+  font-family: 'Lato', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #1a1a1a;
+}
+
+.voylla-pdp-rel-btn {
+  width: 100%;
+  background-color: #fbf9f6;
+  border: 1px solid #e0d8cf;
+  color: #c87b62;
+  font-family: 'Lato', sans-serif;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  padding: 10px;
+  border-radius: 2px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.voylla-pdp-rel-card:hover .voylla-pdp-rel-btn {
+  background-color: #df9781;
+  border-color: #df9781;
+  color: #ffffff;
+}
+
+/* Related Arrows */
+.voylla-pdp-rel-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 48px;
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+  z-index: 10;
+  transition: all 0.2s ease;
+}
+
+.voylla-pdp-rel-arrow:hover {
+  background: #fdfdfd;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
+  transform: translateY(-50%) scale(1.06);
+}
+
+.voylla-pdp-rel-arrow--prev {
+  left: -20px;
+}
+
+.voylla-pdp-rel-arrow--next {
+  right: -20px;
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 1024px) {
+  .voylla-pdp-grid {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+  .voylla-pdp-gallery {
+    position: static;
+    max-width: 580px;
+    margin: 0 auto;
+    width: 100%;
+  }
+  .voylla-pdp-rel-card {
+    flex: 0 0 calc((100% - 40px) / 3);
+  }
+}
+
+@media (max-width: 768px) {
+  .voylla-pdp-page {
+    padding-bottom: 74px; /* Room for sticky bottom bar */
+  }
+
+  .voylla-pdp-container {
+    padding: 0 16px;
+  }
+
+  .voylla-pdp-main {
+    padding: 16px 0 36px;
+  }
+
+  /* Breadcrumb single line scroll */
+  .voylla-pdp-page .voylla-breadcrumb-strip {
+    padding: 8px 0;
+  }
+
+  .voylla-pdp-page .voylla-breadcrumbs {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.76rem;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    white-space: nowrap;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .voylla-pdp-page .voylla-breadcrumbs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .voylla-pdp-page .voylla-breadcrumb-current {
+    max-width: 220px;
+  }
+
+  /* Gallery mobile optimization */
+  .voylla-pdp-gallery {
+    max-width: 100%;
+    gap: 12px;
+  }
+
+  .voylla-pdp-main-img-box {
+    aspect-ratio: 1 / 1;
+    border-radius: 6px;
+  }
+
+  .voylla-pdp-zoom-lens {
+    display: none !important; /* Disable hover lens on touch */
+  }
+
+  .voylla-pdp-tag-discount {
+    top: 10px;
+    left: 10px;
+    font-size: 0.72rem;
+    padding: 3px 8px;
+  }
+
+  .voylla-pdp-wishlist-btn {
+    top: 10px;
+    right: 10px;
+    width: 36px;
+    height: 36px;
+  }
+
+  .voylla-pdp-thumbnails {
+    gap: 8px;
+    padding: 2px 0 4px;
+    justify-content: flex-start;
+  }
+
+  .voylla-pdp-thumb-btn {
+    width: 64px;
+    height: 68px;
+    border-radius: 4px;
+  }
+
+  /* Craftsmanship Badges - 3 equal columns */
+  .voylla-pdp-craft-badges {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    padding: 10px 6px;
+    background-color: #fbf9f6;
+  }
+
+  .voylla-pdp-craft-badge {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 3px;
+    font-size: 0.68rem;
+    line-height: 1.25;
+    font-weight: 600;
+  }
+
+  .voylla-pdp-craft-icon {
+    font-size: 0.95rem;
+  }
+
+  /* Info Column */
+  .voylla-pdp-category-tag {
+    font-size: 0.72rem;
+    letter-spacing: 1.5px;
+    margin-bottom: 6px;
+  }
+
+  .voylla-pdp-title {
+    font-size: 1.45rem;
+    line-height: 1.35;
+    margin-bottom: 8px;
+  }
+
+  .voylla-pdp-meta-row {
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 0.78rem;
+    margin-bottom: 10px;
+  }
+
+  .voylla-pdp-rating-row {
+    gap: 8px;
+    font-size: 0.8rem;
+    margin-bottom: 14px;
+  }
+
+  .voylla-pdp-price-box {
+    margin-bottom: 16px;
+    padding: 12px 14px;
+    background-color: #faf7f2;
+    border-radius: 6px;
+  }
+
+  .voylla-pdp-price-current {
+    font-size: 1.6rem;
+  }
+
+  .voylla-pdp-price-original {
+    font-size: 1rem;
+  }
+
+  .voylla-pdp-discount-pill {
+    font-size: 0.74rem;
+    padding: 2px 7px;
+  }
+
+  .voylla-pdp-offers-box {
+    padding: 10px 12px;
+    margin-bottom: 18px;
+    font-size: 0.8rem;
+  }
+
+  .voylla-pdp-variants-wrap {
+    margin-bottom: 20px;
+  }
+
+  .voylla-pdp-variant-options {
+    gap: 8px;
+  }
+
+  .voylla-pdp-variant-btn {
+    padding: 7px 12px;
+    font-size: 0.78rem;
+  }
+
+  /* Actions Wrap: Row 1 is Qty + Add to Cart; Row 2 is Buy Now */
+  .voylla-pdp-actions-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 24px;
+    width: 100%;
+  }
+
+  .voylla-pdp-actions-row-top {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+  }
+
+  .voylla-pdp-qty-control {
+    height: 46px;
+    flex-shrink: 0;
+    border-radius: 4px;
+  }
+
+  .voylla-pdp-qty-control button {
+    width: 32px;
+  }
+
+  .voylla-pdp-qty-control span {
+    width: 30px;
+    font-size: 0.9rem;
+  }
+
+  .voylla-pdp-btn-cart {
+    flex: 1;
+    height: 46px;
+    font-size: 0.82rem;
+    letter-spacing: 0.8px;
+    border-radius: 4px;
+  }
+
+  .voylla-pdp-btn-buy {
+    width: 100%;
+    height: 46px;
+    font-size: 0.82rem;
+    letter-spacing: 0.8px;
+    border-radius: 4px;
+  }
+
+  /* Pincode Box */
+  .voylla-pdp-pincode-card {
+    padding: 14px 14px;
+    margin-bottom: 22px;
+  }
+
+  .voylla-pdp-pincode-title {
+    font-size: 0.78rem;
+    margin-bottom: 8px;
+  }
+
+  .voylla-pdp-pincode-form {
+    gap: 6px;
+  }
+
+  .voylla-pdp-pincode-input {
+    height: 40px;
+    font-size: 0.82rem;
+    padding: 0 10px;
+  }
+
+  .voylla-pdp-pincode-btn {
+    height: 40px;
+    padding: 0 16px;
+    font-size: 0.78rem;
+  }
+
+  /* Tabs */
+  .voylla-pdp-tabs {
+    padding-top: 14px;
+  }
+
+  .voylla-pdp-tabs-nav {
+    display: flex;
+    gap: 2px;
+    margin-bottom: 14px;
+  }
+
+  .voylla-pdp-tab-btn {
+    flex: 1;
+    padding: 8px 4px 10px;
+    font-size: 0.76rem;
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  .voylla-pdp-specs-table tr {
+    border-bottom: 1px solid #f2ede7;
+  }
+
+  .voylla-pdp-spec-label {
+    padding: 8px 6px 8px 0;
+    width: 38%;
+    min-width: 96px;
+    font-size: 0.76rem;
+    vertical-align: top;
+  }
+
+  .voylla-pdp-spec-value {
+    padding: 8px 0 8px 6px;
+    font-size: 0.78rem;
+    line-height: 1.4;
+    word-break: break-word;
+  }
+
+  /* Related section */
+  .voylla-pdp-related-section {
+    padding: 36px 0 24px;
+    margin-top: 32px;
+  }
+
+  .voylla-pdp-related-header {
+    gap: 12px;
+    margin-bottom: 22px;
+  }
+
+  .voylla-pdp-related-title {
+    font-size: 1.2rem;
+    letter-spacing: 2px;
+  }
+
+  .voylla-pdp-rel-arrow {
+    display: none;
+  }
+
+  .voylla-pdp-related-track {
+    gap: 12px;
+    padding: 6px 2px 14px;
+    scroll-snap-type: x mandatory;
+  }
+
+  .voylla-pdp-rel-card {
+    flex: 0 0 160px;
+    min-width: 160px;
+    max-width: 160px;
+    scroll-snap-align: start;
+    border-radius: 4px;
+  }
+
+  .voylla-pdp-rel-info {
+    padding: 10px 8px 12px;
+  }
+
+  .voylla-pdp-rel-name {
+    font-size: 0.76rem;
+    min-height: 32px;
+    line-height: 1.25;
+    margin-bottom: 6px;
+  }
+
+  .voylla-pdp-rel-pricing {
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+
+  .voylla-pdp-rel-mrp {
+    font-size: 0.72rem;
+  }
+
+  .voylla-pdp-rel-price {
+    font-size: 0.92rem;
+  }
+
+  .voylla-pdp-rel-btn {
+    padding: 7px 4px;
+    font-size: 0.7rem;
+    letter-spacing: 0.5px;
+  }
+
+  /* Mobile Sticky Bottom Action Bar */
+  .voylla-pdp-mobile-sticky-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: #ffffff;
+    border-top: 1px solid #ebe4dc;
+    padding: 10px 14px;
+    z-index: 1000;
+    box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.08);
+  }
+
+  .voylla-pdp-sticky-price-col {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-right: 10px;
+  }
+
+  .voylla-pdp-sticky-price-row {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+  }
+
+  .voylla-pdp-sticky-current {
+    font-family: 'Lato', sans-serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #1a1a1a;
+  }
+
+  .voylla-pdp-sticky-orig {
+    font-family: 'Lato', sans-serif;
+    font-size: 0.78rem;
+    color: #8c8c8c;
+    text-decoration: line-through;
+  }
+
+  .voylla-pdp-sticky-tag {
+    font-family: 'Lato', sans-serif;
+    font-size: 0.66rem;
+    color: #c87b62;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .voylla-pdp-sticky-btns {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 1;
+    justify-content: flex-end;
+  }
+
+  .voylla-pdp-sticky-btn-cart {
+    flex: 1;
+    max-width: 140px;
+    height: 42px;
+    background-color: #df9781;
+    color: #ffffff;
+    border: none;
+    border-radius: 4px;
+    font-family: 'Lato', sans-serif;
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(223, 151, 129, 0.3);
+    transition: background 0.2s ease;
+  }
+
+  .voylla-pdp-sticky-btn-cart--added {
+    background-color: #27ae60;
+  }
+
+  .voylla-pdp-sticky-btn-buy {
+    flex: 1;
+    max-width: 140px;
+    height: 42px;
+    background-color: #1a1a1a;
+    color: #ffffff;
+    border: none;
+    border-radius: 4px;
+    font-family: 'Lato', sans-serif;
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    transition: background 0.2s ease;
+  }
+}
+
+@media (max-width: 480px) {
+  .voylla-pdp-container {
+    padding: 0 12px;
+  }
+
+  .voylla-pdp-title {
+    font-size: 1.32rem;
+  }
+
+  .voylla-pdp-thumb-btn {
+    width: 60px;
+    height: 64px;
+  }
+
+  .voylla-pdp-rel-card {
+    flex: 0 0 148px;
+    min-width: 148px;
+    max-width: 148px;
+  }
+}
+
+@media (max-width: 360px) {
+  .voylla-pdp-container {
+    padding: 0 10px;
+  }
+
+  .voylla-pdp-title {
+    font-size: 1.18rem;
+  }
+
+  .voylla-pdp-breadcrumb-current {
+    max-width: 160px;
+  }
+
+  .voylla-pdp-thumb-btn {
+    width: 56px;
+    height: 60px;
+  }
+
+  .voylla-pdp-craft-badge {
+    font-size: 0.64rem;
+  }
+
+  .voylla-pdp-craft-icon {
+    font-size: 0.85rem;
+  }
+
+  .voylla-pdp-qty-control {
+    height: 42px;
+  }
+
+  .voylla-pdp-btn-cart,
+  .voylla-pdp-btn-buy {
+    height: 42px;
+    font-size: 0.78rem;
+  }
+
+  .voylla-pdp-rel-card {
+    flex: 0 0 138px;
+    min-width: 138px;
+    max-width: 138px;
+  }
+
+  .voylla-pdp-mobile-sticky-bar {
+    padding: 8px 10px;
+  }
+
+  .voylla-pdp-sticky-current {
+    font-size: 1.05rem;
+  }
+
+  .voylla-pdp-sticky-btn-cart,
+  .voylla-pdp-sticky-btn-buy {
+    height: 38px;
+    font-size: 0.72rem;
+    padding: 0 6px;
+  }
+}
+
+/* Variant Quantity & Stock Badges Enhancement */
+.voylla-pdp-stock-badge--low {
+  color: #d97706 !important;
+}
+
+.voylla-pdp-stock-badge--out {
+  color: #dc2626 !important;
+}
+
+.voylla-pdp-stock-dot--orange {
+  background-color: #f59e0b !important;
+}
+
+.voylla-pdp-stock-dot--red {
+  background-color: #ef4444 !important;
+}
+
+.voylla-pdp-variant-qty-note {
+  font-size: 0.8rem;
+  color: #64748b;
+  font-weight: 500;
+  margin-left: 4px;
+}
+
+.variant-price-tag {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #c87b62;
+  margin-left: 2px;
+}
+
+.variant-qty-chip {
+  font-size: 0.68rem;
+  background: #f1f5f9;
+  color: #475569;
+  padding: 1px 6px;
+  border-radius: 10px;
+  font-weight: 700;
+  margin-left: 4px;
+}
+
+.variant-qty-chip.soldout {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+.voylla-pdp-variant-btn--soldout {
+  opacity: 0.7;
+  border-color: #fecaca !important;
+  background-color: #fffaf0 !important;
+}
+
+.voylla-pdp-btn-cart--disabled,
+.voylla-pdp-btn-buy--disabled {
+  background-color: #cbd5e1 !important;
+  color: #64748b !important;
+  cursor: not-allowed !important;
+  opacity: 0.75 !important;
+  box-shadow: none !important;
+}
+
+.voylla-pdp-qty-control.disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}

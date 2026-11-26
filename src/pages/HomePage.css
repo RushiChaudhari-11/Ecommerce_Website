@@ -1,0 +1,191 @@
+.home-page {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+  box-sizing: border-box;
+}
+
+/* ========== FESTIVE BANNER ========== */
+.festive-banner {
+  position: relative;
+  padding: 100px 0;
+  overflow: hidden;
+  background: #0d0d1a;
+  text-align: center;
+}
+
+.festive-banner__bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 20% 50%, rgba(200, 169, 110, 0.15) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 50%, rgba(100, 50, 150, 0.15) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+/* Decorative gold border lines */
+.festive-banner::before,
+.festive-banner::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #c8a96e, transparent);
+}
+
+.festive-banner::before { top: 0; }
+.festive-banner::after { bottom: 0; }
+
+.festive-banner__content {
+  position: relative;
+  z-index: 2;
+}
+
+.festive-banner__tag {
+  display: inline-block;
+  background: rgba(200, 169, 110, 0.15);
+  border: 1px solid rgba(200, 169, 110, 0.4);
+  color: #c8a96e;
+  font-size: 0.72rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  padding: 6px 20px;
+  border-radius: 2px;
+  margin-bottom: 20px;
+  font-weight: 700;
+}
+
+.festive-banner__title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.2rem, 5vw, 4rem);
+  font-weight: 700;
+  color: #fff;
+  line-height: 1.1;
+  margin-bottom: 16px;
+}
+
+.festive-banner__subtitle {
+  font-size: 1rem;
+  color: rgba(255, 255, 255, 0.6);
+  margin-bottom: 36px;
+  font-weight: 300;
+  letter-spacing: 0.5px;
+}
+
+.festive-banner__ctas {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn-festive-primary {
+  display: inline-flex;
+  align-items: center;
+  padding: 14px 40px;
+  background: linear-gradient(135deg, #c8a96e, #9a7a40);
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-radius: 2px;
+  transition: all 0.3s;
+  box-shadow: 0 4px 20px rgba(200, 169, 110, 0.35);
+}
+
+.btn-festive-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(200, 169, 110, 0.5);
+}
+
+.btn-festive-secondary {
+  display: inline-flex;
+  align-items: center;
+  padding: 14px 40px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  text-decoration: none;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 2px;
+  transition: all 0.3s;
+}
+
+.btn-festive-secondary:hover {
+  border-color: #c8a96e;
+  color: #c8a96e;
+  transform: translateY(-2px);
+}
+
+/* ========== INSTAGRAM STRIP ========== */
+.instagram-strip {
+  padding: 70px 0 0;
+  background: var(--white);
+}
+
+.instagram-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 0;
+  margin-top: 32px;
+}
+
+.instagram-item {
+  position: relative;
+  display: block;
+  aspect-ratio: 1;
+  overflow: hidden;
+}
+
+.instagram-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.instagram-item:hover img {
+  transform: scale(1.1);
+}
+
+.instagram-item__overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(200, 169, 110, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.instagram-item:hover .instagram-item__overlay {
+  opacity: 1;
+}
+
+/* ========== NEW ARRIVALS SECTION ========== */
+.new-arrivals-section > .product-section {
+  background: var(--off-white);
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 768px) {
+  .instagram-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .festive-banner {
+    padding: 70px 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .instagram-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

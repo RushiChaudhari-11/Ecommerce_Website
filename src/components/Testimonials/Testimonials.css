@@ -1,0 +1,221 @@
+.testimonials-section {
+  padding: 80px 0;
+  background: var(--off-white);
+  position: relative;
+  overflow: hidden;
+}
+
+.testimonials-bg-pattern {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle at 20% 50%, rgba(200, 169, 110, 0.05) 0%, transparent 50%),
+    radial-gradient(circle at 80% 50%, rgba(200, 169, 110, 0.05) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.testimonials-wrapper {
+  margin-bottom: 60px;
+}
+
+/* Testimonials Grid */
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+/* Testimonial Card */
+.testimonial-card {
+  background: #fff;
+  border-radius: 8px;
+  padding: 36px 32px;
+  box-shadow: var(--shadow-sm);
+  position: relative;
+  transition: box-shadow 0.3s, transform 0.3s;
+}
+
+.testimonial-card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-4px);
+}
+
+.testimonial-card--active {
+  border: 1.5px solid rgba(200, 169, 110, 0.4);
+}
+
+.testimonial-card__quote {
+  font-family: 'Playfair Display', serif;
+  font-size: 5rem;
+  color: rgba(200, 169, 110, 0.15);
+  line-height: 0.8;
+  margin-bottom: 16px;
+  font-weight: 700;
+}
+
+.testimonial-card__stars {
+  display: flex;
+  gap: 2px;
+  margin-bottom: 16px;
+}
+
+.testimonial-star {
+  color: #f39c12;
+  font-size: 0.9rem;
+}
+
+.testimonial-card__text {
+  font-size: 0.9rem;
+  color: var(--text-medium);
+  line-height: 1.8;
+  margin-bottom: 20px;
+  font-style: italic;
+}
+
+.testimonial-card__divider {
+  width: 40px;
+  height: 1px;
+  background: var(--gold);
+  margin-bottom: 20px;
+}
+
+.testimonial-card__author {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.testimonial-card__avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #c8a96e, #9a7a40);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  font-weight: 700;
+  font-family: 'Playfair Display', serif;
+  flex-shrink: 0;
+}
+
+.testimonial-card__name {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: 2px;
+}
+
+.testimonial-card__location {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 0.72rem;
+  color: var(--text-light);
+  margin-bottom: 4px;
+}
+
+.testimonial-card__product {
+  display: block;
+  font-size: 0.7rem;
+  color: var(--gold-dark);
+  font-style: italic;
+}
+
+/* Dots */
+.testimonial-dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+.testimonial-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--medium-gray);
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s;
+  padding: 0;
+}
+
+.testimonial-dot--active {
+  background: var(--gold);
+  width: 24px;
+  border-radius: 4px;
+}
+
+/* Trust Badges */
+.trust-badges {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  background: #1a1a1a;
+  border-radius: 8px;
+  padding: 36px;
+}
+
+.trust-badge {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-align: center;
+}
+
+.trust-badge__number {
+  font-family: 'Playfair Display', serif;
+  font-size: 2rem;
+  font-weight: 700;
+  color: #c8a96e;
+  line-height: 1;
+}
+
+.trust-badge__label {
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.6);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.trust-divider {
+  width: 1px;
+  height: 50px;
+  background: rgba(255, 255, 255, 0.1);
+  margin: 0 20px;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .testimonials-grid {
+    grid-template-columns: 1fr;
+    max-width: 480px;
+    margin: 0 auto 32px;
+  }
+  .testimonial-card {
+    display: none;
+  }
+  .testimonial-card--active {
+    display: block;
+  }
+}
+
+@media (max-width: 768px) {
+  .trust-badges {
+    flex-direction: column;
+    gap: 24px;
+  }
+  .trust-divider {
+    width: 60px;
+    height: 1px;
+    margin: 0;
+  }
+  .testimonials-section {
+    padding: 50px 0;
+  }
+}

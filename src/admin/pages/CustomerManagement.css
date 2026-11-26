@@ -1,0 +1,218 @@
+/* Customer Management Styles - Luxury Light Theme */
+.customer-mgmt-page .admin-table {
+  min-width: 1050px;
+}
+
+.customer-mgmt-page .admin-table th:last-child,
+.customer-mgmt-page .admin-table td:last-child {
+  min-width: 170px;
+  text-align: right;
+  padding-right: 18px;
+}
+
+.customer-cell-flex {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.customer-avatar-circle {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #fed7aa 0%, #c87b62 100%);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+.customer-name-meta {
+  display: flex;
+  flex-direction: column;
+}
+
+.customer-name-text {
+  color: #0f172a;
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.customer-id-text {
+  font-size: 0.7rem;
+  color: #94a3b8;
+}
+
+.contact-meta-col {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.email-text {
+  color: #334155;
+  font-size: 0.82rem;
+}
+
+.phone-text {
+  color: #64748b;
+  font-size: 0.74rem;
+}
+
+.city-pill {
+  font-size: 0.78rem;
+  color: #334155;
+  font-weight: 500;
+}
+
+.orders-count-bold {
+  color: #0284c7;
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+.spend-bold {
+  color: #0f172a;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.block-btn:hover {
+  border-color: #e11d48 !important;
+  color: #be123c !important;
+  background: #fff1f2 !important;
+}
+
+.unblock-btn:hover {
+  border-color: #16a34a !important;
+  color: #16a34a !important;
+  background: #ecfdf5 !important;
+}
+
+/* Customer Modal Profile */
+.customer-profile-content {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.customer-profile-header-card {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.customer-profile-avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #fed7aa 0%, #c87b62 100%);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 1.3rem;
+}
+
+.customer-profile-hero {
+  flex: 1;
+}
+
+.customer-profile-hero h3 {
+  margin: 0;
+  font-size: 1.25rem;
+  color: #0f172a;
+}
+
+.customer-profile-hero p {
+  margin: 4px 0 8px;
+  font-size: 0.82rem;
+  color: #64748b;
+}
+
+.customer-profile-status-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.75rem;
+  color: #64748b;
+}
+
+.customer-profile-stat-box {
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+}
+
+.stat-label {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  color: #64748b;
+}
+
+.stat-val {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #c87b62;
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
+.stat-sub {
+  font-size: 0.72rem;
+  color: #64748b;
+}
+
+.customer-address-section,
+.customer-history-section {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 16px;
+}
+
+.customer-address-section h4,
+.customer-history-section h4 {
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  color: #c87b62;
+  margin: 0 0 10px;
+  font-weight: 700;
+}
+
+.address-box-text {
+  font-size: 0.85rem;
+  color: #334155;
+  margin: 0;
+}
+
+.customer-orders-mini-table {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+.customer-order-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+}
+
+.order-date-text {
+  display: block;
+  font-size: 0.72rem;
+  color: #64748b;
+}
